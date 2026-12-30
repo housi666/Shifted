@@ -12,7 +12,7 @@ Gemeinsame Regeln: Repo Claude-Rules (C:\Users\Admin\Documents\GitHub\Claude-Rul
 
 ## Dateien
 - RoadMap.txt, Changelog.txt, Machbarkeitsanalyse.md, README.md (GitHub, mit Quellenhinweisen nach P59)
-- CMakeLists.txt (Version, Build, Phase von Hand), build.bat, installer\Shifted.iss (AppId nie ändern)
+- CMakeLists.txt (Version, Build, Phase von Hand), build.bat, veroeffentlichen.ps1, installer\Shifted.iss (AppId nie ändern)
 - Source\: PluginProcessor (Signalsmith Stretch, eine Engine in Qualität, Latenz, Mix, Bypass, Parameter-Kennungen nie ändern),
   PluginEditor (Hauptfenster, Entwurfsfläche „Desk“ wird als Ganzes skaliert), Controls.h (Poti aus Shuttered, Fader neu, Wertefeld),
   aus Drummed übernommen: DisplayStyle.h (Farben Shifted, windowSweep mit designRoot), CarbonLookAndFeel.h, ButtonPopup.h, Dialogs.h,
@@ -31,4 +31,5 @@ Gemeinsame Regeln: Repo Claude-Rules (C:\Users\Admin\Documents\GitHub\Claude-Rul
 - Signalsmith Stretch 1.4.0 und Signalsmith Linear (MIT) werden mit CMake FetchContent geladen. Lizenztext steht in Rechtstexte.txt (Pflicht).
 - GitHub-Repo: https://github.com/housi666/Shifted (öffentlich, seit 30.12.2026).
 - Releases: Claude darf bauen, committen, pushen und Releases selbst anlegen (Housi, 30.12.2026; P25 aufgehoben).
-  Ablauf: build.bat, Defender-Prüfung, Commit, Push, Release mit dem Setup aus „fertig“, SHA-256 von Release und Setup vergleichen.
+  Ablauf: build.bat, committen und pushen, dann veroeffentlichen.ps1 (zuerst mit -Probelauf). Das Skript prüft Git, Version und
+  Defender, legt das Release an, vergleicht SHA-256 und räumt nach P60 auf: neuestes und vorletztes Release bleiben, Tags bleiben.

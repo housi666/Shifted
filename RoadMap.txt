@@ -62,6 +62,8 @@ ERLEDIGT
   - F1 Algorithmus: Signalsmith Stretch 1.4.0, MIT-Lizenz am Original geprüft, Lizenztext in den Rechtstexten (13.12.2026)
   - F7 Fader im Shuttered-Stil neu gebaut (v0.0.1.0, 13.12.2026, Test ausstehend)
   Klein
+  - veroeffentlichen.ps1 (Auftrag Housi, neue P60, 30.12.2026): prüft Git, Version, Setup, Defender, legt das Release an, vergleicht
+    SHA-256, behält auf GitHub das neueste und vorletzte Release (Tags bleiben), alte lokale Setups in den Papierkorb. Schalter -Probelauf
   - Neue Rules: P59 Hypik-Hinweis in Rechtstexten und README.md, P65 colFormant entfernt (v0.0.2.4, Build 7, 30.12.2026)
   - F6 GitHub-Repo https://github.com/housi666/Shifted öffentlich angelegt und erster Commit gepusht (Housi: „Ja, öffentlich“, 30.12.2026)
   - Installer: kein Zurücksetzen der Reaper-Plugin-Liste mehr, Abschlussfenster «Wie weiter?» (v0.0.2.2, Build 5, 30.12.2026,
