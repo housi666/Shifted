@@ -1,4 +1,4 @@
-Shifted v0.0.2.2 · Build 5 · 2026-12-30 · Pre-Alpha
+Shifted v0.0.2.3 · Build 6 · 2026-12-30 · Pre-Alpha
 
 RoadMap
 =======
@@ -25,6 +25,7 @@ Pre-Alpha
 [ ] Presets
 [x] Schriftzug und Icon von Housi eingebaut (F4, v0.0.2.0)
 [x] GitHub-Repo housi666/Shifted öffentlich angelegt, erster Push (F6, 30.12.2026)
+[ ] Test-Release v0.0.2.3 für die Update-Funktion (installiert v0.0.2.2), Update im Plugin prüfen
 [ ] Erstes Release (macht Housi)
 
 EIGENE EINTRÄGE

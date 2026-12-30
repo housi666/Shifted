@@ -1,9 +1,13 @@
-Shifted v0.0.2.2 · Build 5 · 2026-12-30
+Shifted v0.0.2.3 · Build 6 · 2026-12-30
 
 SHIFTED – CHANGELOG
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.0.2.3 · Build 6 · 30.12.2026 17:17
+- Test-Release für die Update-Funktion (Housi, 30.12.2026): installiert ist v0.0.2.2, diese Version muss im Update-Fenster erscheinen
+- Sonst keine Änderung
 
 v0.0.2.2 · Build 5 · 30.12.2026 16:48
 - Installer (Auftrag Housi über die Shuttered-Sitzung, Vorbild Shuttered v1.4.10):
