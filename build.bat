@@ -1,5 +1,5 @@
 @echo off
-rem Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Pre-Alpha
+rem Shifted v0.0.2.4 · Build 7 · 2026-12-30 · Pre-Alpha
 rem Aufbau wie build.bat von Drummed. Installer (Inno Setup) wird erstellt, wenn Inno Setup installiert ist.
 setlocal
 cd /d "%~dp0"
@@ -70,12 +70,12 @@ echo.
 echo Schritt 3/3: Dateien in "fertig" sammeln...
 
 set "OUT=build\Shifted_artefacts\Release"
-rem Der Ordner "fertig" wird NICHT komplett geleert. Entfernt werden alle alten Build-Ergebnisse:
-rem jedes Plugin (*.vst3), jede App und jedes Setup (*.exe), auch unter altem Namen oder alter Version.
+rem Der Ordner "fertig" wird NICHT komplett geleert. Ersetzt werden die Build-Ergebnisse: Plugin (*.vst3) und App (Shifted.exe).
+rem Alte Setups (Shifted-Setup-*.exe) kommen nach P60 erst nach einem erfolgreichen neuen Setup in den Papierkorb, nie endgueltig geloescht.
 rem Alle anderen Dateien darin (z. B. .rpp-Testprojekte, Ordner Media) bleiben erhalten.
 if not exist fertig mkdir fertig
 for /d %%D in ("fertig\*.vst3") do rmdir /s /q "%%D"
-if exist "fertig\*.exe" del /f /q "fertig\*.exe"
+if exist "fertig\Shifted.exe" del /f /q "fertig\Shifted.exe"
 xcopy /e /i /y /q "%OUT%\VST3\Shifted.vst3" "fertig\Shifted.vst3" >nul
 copy /y "%OUT%\Standalone\Shifted.exe" "fertig\" >nul
 if errorlevel 1 goto fehler
@@ -93,6 +93,9 @@ if exist installer\Output rmdir /s /q installer\Output
 "%ISCC%" /Q "/DAppVersion=%VER%" "/DAppBuild=%BLD%" installer\Shifted.iss
 if errorlevel 1 goto installerfehler
 copy /y "installer\Output\*.exe" "fertig\" >nul
+if errorlevel 1 goto installerfehler
+rem --- Alte Setups in den Papierkorb (P60). Klappt das nicht, bleibt das Setup liegen und wird gemeldet ---
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -AssemblyName Microsoft.VisualBasic; $neu = 'Shifted-Setup-v%VER%-Build%BLD%.exe'; foreach ($f in @(Get-ChildItem -LiteralPath 'fertig' -Filter 'Shifted-Setup-*.exe' | Where-Object { $_.Name -ne $neu })) { try { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($f.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin'); Write-Host ('Altes Setup im Papierkorb: ' + $f.Name) } catch { Write-Host ('Hinweis: altes Setup bleibt liegen (Papierkorb ging nicht): ' + $f.Name) } }"
 goto ende
 
 :keininstaller
