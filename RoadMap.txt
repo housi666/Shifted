@@ -41,9 +41,12 @@ EIGENE EINTRÄGE
   -
 
   Mittel
+  - Tonhöhe: statt einer grossen Anzeige drei kleine Displays, je eines über seinem Poti (Cent, Halbtöne, Oktaven). Faktor-Info und
+    Einheiten (ct, st) entfernen (Housi, 30.12.2026)
   - Infofenster beim Darüberschweben über Knöpfen und Funktionen: kurz erklären, was sie tun. In den Einstellungen ein- und
     ausschaltbar (Housi, 30.12.2026, für alle Plugins, Regel P69). Hinweis (C): Tooltip-Texte gibt es schon an einigen Knöpfen (setTooltip),
-    und ein juce::TooltipWindow (PluginEditor.h, 600 ms). Ob und wie gut sie erscheinen, ist im Programm noch nicht geprüft
+    und ein juce::TooltipWindow (PluginEditor.h, 600 ms). Erscheinen beim Menü (Housi, 30.12.2026). In Arbeit: Schalter im Menü
+    unter «Einstellungen» (Housi: «p69 also mache das»), unterbrochen 30.12.2026, noch nicht gebaut
 
   Optional
   - Evtl. die gemeinsamen Mauszeiger einbauen (Housi, 30.12.2026, über Shuttered-Chat). Ordner ..\Cursors: hand_open, hand_closed,
