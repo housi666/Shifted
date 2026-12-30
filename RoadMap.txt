@@ -63,6 +63,9 @@ ZUKUNFT
   - Live-Modus mit wenig Latenz zum Einspielen, falls später gebraucht (Modus „Schnell“ gab es bis v0.0.2.0)
   - Potis drehen um die Poti-Mitte: beim Packen richtet sich der Zeigerstrich zur Maus aus, statt Ziehen entlang der Bildschirmachsen
     (Housi, 30.12.2026). Zuerst in Shuttered umsetzen und dort testen, für Shifted erst nach Freigabe durch Housi
+  - Evtl. später: Theme Leiterplatte (zusätzlich zu Carbon), Entwurf bei Shuttered: durchsichtige Glasplatten mit Schrauben über
+    dunkler Leiterplatte, Glas-Potis mit leuchtendem Ring (Housi, 30.12.2026). Nicht beschlossen, ob und wann offen.
+    Unterlagen: ..\Shuttered\Leiterplatten-Theme-Info.md, ..\Shuttered\Entwurf-Leiterplatten-Theme.svg
 
 ERLEDIGT
   Gross
