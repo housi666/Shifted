@@ -1,4 +1,4 @@
-Shifted v0.0.2.4 · Build 7 · 2026-12-30 · Pre-Alpha
+Shifted v0.0.2.5 · Build 8 · 2026-12-30 · Pre-Alpha
 
 RoadMap
 =======
@@ -21,13 +21,18 @@ Pre-Alpha
 [x] Modus Qualität / Schnell (v0.0.1.0, F3 vorgezogen, da mit derselben Bibliothek ohne Mehraufwand) – wieder entfernt, immer Qualität (Housi, 13.12.2026, v0.0.2.1)
 [x] Läuft in Reaper (Housi, 13.12.2026)
 [x] Tonhöhe mit drei gleich grossen Potis Cent, Halbtöne ±12, Oktaven ±2 in einer Reihe, Potis dreidimensionaler (v0.0.2.0)
-[ ] Test in Reaper durch Housi: Klang im Vergleich zu ReaPitch, Latenz, Bedienung, Zoom, Fenster
+[x] Test v0.0.2.4 durch Housi (30.12.2026): Potis und Fenster klappen, Update-Funktion läuft und hat installiert
+[ ] Test in Reaper durch Housi: Klang im Vergleich zu ReaPitch, Latenz bzw. Spur im Takt (eilt nicht), Fader (F7), Zoom,
+    Abschlussfenster des Installers
 [ ] Presets
 [x] Schriftzug und Icon von Housi eingebaut (F4, v0.0.2.0)
 [x] GitHub-Repo housi666/Shifted öffentlich angelegt, erster Push (F6, 30.12.2026)
 [x] Test-Release v0.0.2.3 auf GitHub angelegt (Housi: „Ja, anlegen“, 30.12.2026)
-[ ] Update im Plugin prüfen: installierte v0.0.2.3 findet v0.0.2.4, Download, SHA-256, Installation
-[ ] Erstes Release (macht Housi)
+[x] Update-Funktion geprüft: v0.0.2.2 auf v0.0.2.4 aktualisiert und installiert (Housi, 30.12.2026)
+[x] Erstes Release (v0.0.2.3, 30.12.2026)
+[x] Update im Plugin selbst laden und installieren statt über den Browser (Housi, 30.12.2026, P29, v0.0.2.5)
+[x] Fix: Standalone vergass Einstellungen beim Beenden (v0.0.2.5)
+[ ] Update über das Plugin in Reaper prüfen: installierte v0.0.2.4 lädt v0.0.2.5 selbst (Housi)
 
 EIGENE EINTRÄGE
   Wichtig

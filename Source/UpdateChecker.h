@@ -1,4 +1,4 @@
-// Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Pre-Alpha (aus Drummed übernommen)
+// Shifted v0.0.2.5 · Build 8 · 2026-12-30 · Pre-Alpha (aus Drummed übernommen)
 // Update-Pruefung (aus RoutedMidi): liest das neueste GitHub-Release von housi666/Shifted.
 // Version aus dem Dateinamen der Setup-Datei (Shifted-Setup-v0.0.2.0-Build18.exe), sonst aus dem Tag.
 // Es wird nichts automatisch heruntergeladen oder ausgefuehrt.
@@ -118,7 +118,13 @@ namespace Shifted
         void run() override
         {
             auto info = fetchLatestRelease();
-            info.newer = info.ok && isNewerVersion (info.latest, juce::String (SHIFTED_VERSION));
+            // Testschalter (nur zum Testen, Umgebungsvariable SHIFTED_UPDATE_TEST): "alt" = tut so, als waere v0.0.0.0
+            // installiert, "falsch" = erwartet eine falsche Pruefsumme. Ohne die Variable aendert sich nichts.
+            const auto test = juce::SystemStats::getEnvironmentVariable ("SHIFTED_UPDATE_TEST", {});
+            const juce::String installed = test.contains ("alt") ? juce::String ("0.0.0.0") : juce::String (SHIFTED_VERSION);
+            if (test.contains ("falsch") && info.sha256.isNotEmpty())
+                info.sha256 = juce::String::repeatedString ("0", 64);
+            info.newer = info.ok && isNewerVersion (info.latest, installed);
 
             auto cb = onResult;
             juce::MessageManager::callAsync ([cb, info]

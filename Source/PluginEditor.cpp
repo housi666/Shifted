@@ -1,4 +1,4 @@
-// Shifted v0.0.2.1 · Build 4 · 2026-12-13 · Pre-Alpha
+// Shifted v0.0.2.5 · Build 8 · 2026-12-30 · Pre-Alpha
 #include "PluginEditor.h"
 #include "InfoWindows.h"
 #include "UpdateWindow.h"
@@ -7,10 +7,30 @@
 #include "Version.h"
 #include "BinaryData.h"
 
+#if JucePlugin_Build_Standalone
+ #include <juce_audio_utils/juce_audio_utils.h>
+ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
+ #include <juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h>
+#endif
+
 using namespace Shifted;
 
 namespace
 {
+    // Einstellungsdatei der Standalone-App von JUCE (nullptr im Plugin), siehe Settings.h
+    juce::PropertiesFile* standaloneSettings()
+    {
+       #if JucePlugin_Build_Standalone
+        if (auto* holder = juce::StandalonePluginHolder::getInstance())
+            if (auto* f = dynamic_cast<juce::PropertiesFile*> (holder->settings.get()))
+                if (f->getFile() == settingsOptions().getDefaultFile())
+                    return f;
+       #endif
+        return nullptr;
+    }
+
+    const bool sharedSettingsReady = [] { sharedSettings() = &standaloneSettings; return true; }();
+
     const juce::String minus = juce::String::fromUTF8 ("\xe2\x88\x92");
 
     juce::String signedInt (int v)

@@ -1,4 +1,4 @@
-Shifted v0.0.2.4 · Build 7 · 2026-12-30 · CLAUDE.md
+Shifted v0.0.2.5 · Build 8 · 2026-12-30 · CLAUDE.md
 
 # Shifted
 
@@ -7,7 +7,7 @@ Mix, Ausgang (Formant am 13.12.2026 entfernt). Im Carbon-Design mit allen Regelw
 Gemeinsame Regeln: Repo Claude-Rules (C:\Users\Admin\Documents\GitHub\Claude-Rules), CLAUDE.md und Plugins\CLAUDE.md
 
 ## Stand
-- Pre-Alpha (Freigabe 13.12.2026). v0.0.2.4 · Build 7 (Hypik-Hinweis nach P59). Installer mit Abschlussfenster «Wie weiter?». Tonhöhe mit drei Potis (Cent, Halbtöne, Oktaven), Formant und Modus-Wahl entfernt (immer Qualität). Läuft in Reaper, Test durch Housi offen.
+- Pre-Alpha (Freigabe 13.12.2026). v0.0.2.5 · Build 8 (Update wieder im Plugin geladen, Fix Standalone-Einstellungen). Installer mit Abschlussfenster «Wie weiter?». Tonhöhe mit drei Potis (Cent, Halbtöne, Oktaven), Formant und Modus-Wahl entfernt (immer Qualität). Läuft in Reaper, v0.0.2.4 von Housi getestet (Update, Potis, Fenster), Klang und Latenz offen.
 - Alles Inhaltliche steht in RoadMap.txt: zuerst lesen. Machbarkeitsanalyse.md = Phase-0-Konzept.
 
 ## Dateien

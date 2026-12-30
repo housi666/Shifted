@@ -1,8 +1,8 @@
-// Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Pre-Alpha (aus Drummed übernommen)
+// Shifted v0.0.2.5 · Build 8 · 2026-12-30 · Pre-Alpha (aus Drummed übernommen)
 // Update-Fenster (Einstellung "automatisch pruefen", Knopf "Update suchen") und Download-Fenster.
 // Aus RoutedMidi uebernommen. Regelwerk: neuestes GitHub-Release, nie automatisch laden oder installieren,
 // SHA-256-Pruefung, "Installieren" erst nach geprueftem Download. Benutzerdaten in %APPDATA% bleiben.
-// Seit Build 71 laedt der Browser (Abweichung vom Regelwerk, Housi 13.12.2026: Download im Plugin loest Windows-Sicherheit aus).
+// Ab v0.0.2.5 laedt Shifted das Setup wieder selbst (Housi 30.12.2026), der Browser ist nur noch Ausweg bei einer Sperre.
 #pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
@@ -33,15 +33,95 @@ namespace Shifted
         return home.getChildFile ("Downloads");
     }
 
-    // Update herunterladen ueber den Browser (seit Build 71). Laedt Shifted das Setup selbst (in Reaper), stuft
-    // Windows-Sicherheit es als "Contebrew.A!ml" ein und sperrt die Datei danach ueberall (erlebt 13.12.2026, Build 68/69).
-    // Darum laedt der Browser; Shifted sucht die Datei im Download-Ordner, prueft die SHA-256 und startet erst dann.
+    // Update im Plugin herunterladen (Housi, 30.12.2026, P29; Vorbild RoutedMidi\Source\DownloadWindow.h):
+    // Download mit Fortschritt und Abbruch nach %TEMP%\Shifted-Update, danach Groesse und SHA-256 pruefen, erst dann
+    // "Installieren" freigeben, vor dem Start nochmals pruefen. Nie automatisch laden oder installieren.
+    // Windows-Sicherheit kann das Setup sperren oder entfernen (Fehlalarm Contebrew.A!ml bei Drummed, 13.12.2026). Dann klare
+    // Meldung und "Im Browser laden" als Ausweg, nur auf Klick. Der Schutz wird nicht umgangen.
+    class Downloader : public juce::Thread
+    {
+    public:
+        enum State { idle, running, done, failed, cancelled };
+
+        Downloader() : juce::Thread ("Shifted Download") {}
+        ~Downloader() override { stopThread (10000); }
+
+        void begin (const UpdateInfo& i, const juce::File& t)
+        {
+            info = i;
+            target = t;
+            received = 0;
+            total = info.size;
+            state = running;
+            startThread();
+        }
+
+        std::atomic<juce::int64> received { 0 }, total { 0 };
+        std::atomic<int> state { idle };
+        juce::String error;                                       // nur lesen, wenn state == failed
+
+    private:
+        void fail (const juce::String& e)
+        {
+            error = e;
+            state = failed;
+        }
+
+        void run() override
+        {
+            auto options = juce::URL::InputStreamOptions (juce::URL::ParameterHandling::inAddress)
+                               .withConnectionTimeoutMs (15000)
+                               .withNumRedirectsToFollow (8)
+                               .withExtraHeaders ("User-Agent: Shifted\n");
+
+            std::unique_ptr<juce::InputStream> in (juce::URL (info.downloadUrl).createInputStream (options));
+            if (in == nullptr)
+                return fail ("Keine Verbindung zu GitHub");
+
+            const auto len = in->getTotalLength();
+            if (len > 0)
+                total = len;
+
+            target.deleteFile();
+            {
+                juce::FileOutputStream out (target);
+                if (out.failedToOpen())
+                    return fail (de ("Setup konnte nicht gespeichert werden (gesperrt?)"));
+
+                std::vector<char> buf (64 * 1024);
+                while (! threadShouldExit())
+                {
+                    const int n = in->read (buf.data(), (int) buf.size());
+                    if (n < 0)
+                        return fail ("Download unterbrochen");
+                    if (n == 0)
+                        break;
+                    if (! out.write (buf.data(), (size_t) n))
+                        return fail ("Schreiben fehlgeschlagen (Speicher voll?)");
+                    received += n;
+                }
+                out.flush();
+            }
+
+            if (threadShouldExit())
+            {
+                target.deleteFile();                              // abgebrochen: halbe Datei weg
+                state = cancelled;
+                return;
+            }
+            state = done;
+        }
+
+        UpdateInfo info;
+        juce::File target;
+    };
+
     class DownloadPanel : public DialogPanel, private juce::Timer
     {
     public:
-        explicit DownloadPanel (const UpdateInfo& i) : info (i)
+        explicit DownloadPanel (const UpdateInfo& i) : info (i), bar (progress)
         {
-            setSize (460, 270);
+            setSize (480, 300);
             styleTitle (title, "UPDATE " + info.latest + " HERUNTERLADEN");
 
             state.setFont (displayFont (28.0f));
@@ -52,8 +132,21 @@ namespace Shifted
             status.setColour (juce::Label::textColourId, dimCol);
             status.setJustificationType (juce::Justification::centred);
 
+            bar.setPercentageDisplay (false);
+            bar.setColour (juce::ProgressBar::foregroundColourId, accent);
+            bar.setColour (juce::ProgressBar::backgroundColourId, juce::Colour (0xff0e1116));
+
             closeButton.onClick = [this]
             {
+                if (downloader.state.load() == Downloader::running)
+                {
+                    downloader.stopThread (10000);                // Abbruch: Thread loescht die halbe Datei
+                    stopTimer();
+                    state.setText ("ABGEBROCHEN", juce::dontSendNotification);
+                    setStatus ("Download abgebrochen, nichts installiert.", false);
+                    closeButton.setButtonText ("Schliessen");
+                    return;
+                }
                 if (auto* w = findParentComponentOfClass<juce::DialogWindow>())
                     w->exitModalState (0);
             };
@@ -63,36 +156,52 @@ namespace Shifted
                     return;
                 setStatus ("Installation gestartet - folge dem Installationsfenster", false);
                 installButton.setEnabled (false);
-                target.startAsProcess();
+                if (! target.startAsProcess())
+                    blocked (de ("Setup l\xc3\xa4sst sich nicht starten (Windows-Sicherheit?)."));
             };
-            installButton.setEnabled (false);   // erst klickbar, wenn die Datei gefunden und geprueft ist
+            installButton.setEnabled (false);   // erst klickbar, wenn die Datei geladen und geprueft ist
             browserButton.onClick = [this] { openBrowser(); };
             chooseButton.onClick = [this] { chooseFile(); };
 
-            browserButton.setTooltip ("Startet den Download des Setups im Standard-Browser");
-            chooseButton.setTooltip (de ("Setup von Hand w\xc3\xa4hlen, falls es nicht im Download-Ordner liegt"));
+            browserButton.setTooltip ("Ausweg, falls Windows-Sicherheit das Setup sperrt: Download im Standard-Browser");
+            chooseButton.setTooltip (de ("Setup von Hand w\xc3\xa4hlen, z. B. aus dem Download-Ordner"));
             installButton.setTooltip (de ("Startet das gepr\xc3\xbc" "fte Setup. Vorher Reaper speichern und schliessen."));
 
-            for (auto* c : std::initializer_list<juce::Component*> { &title, &state, &status, &browserButton, &chooseButton, &installButton, &closeButton })
+            for (auto* c : std::initializer_list<juce::Component*> { &title, &state, &bar, &status, &browserButton, &chooseButton, &installButton, &closeButton })
                 addAndMakeVisible (c);
+            browserButton.setVisible (false);   // Ausweg nur nach einem Fehler
+            chooseButton.setVisible (false);
 
             if (info.sha256.isEmpty())
             {
                 state.setText ("FEHLER", juce::dontSendNotification);
                 setStatus (de ("Keine Pr\xc3\xbc" "fsumme im Release - Update auf GitHub von Hand laden."), true);
+                closeButton.setButtonText ("Schliessen");
                 return;
             }
-            openBrowser();
-            startTimerHz (2);
+
+            target = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                         .getChildFile ("Shifted-Update").getChildFile (info.assetName);
+            target.getParentDirectory().createDirectory();
+            state.setText ("0 %", juce::dontSendNotification);
+            setStatus ("Lade " + info.assetName + " von GitHub ...", false);
+            downloader.begin (info, target);
+            startTimerHz (20);
         }
 
-        ~DownloadPanel() override { stopTimer(); }
+        ~DownloadPanel() override
+        {
+            stopTimer();
+            downloader.stopThread (10000);
+        }
 
         void resized() override
         {
             auto a = getLocalBounds().reduced (20);
             title.setBounds (a.removeFromTop (30));
             state.setBounds (a.removeFromTop (40));
+            bar.setBounds (a.removeFromTop (14).reduced (10, 0));
+            a.removeFromTop (6);
             status.setBounds (a.removeFromTop (46));
             auto row2 = a.removeFromBottom (38);
             a.removeFromBottom (8);
@@ -112,12 +221,25 @@ namespace Shifted
             status.setText (text, juce::dontSendNotification);
         }
 
+        // Fehler: Meldung zeigen und den Ausweg ueber den Browser anbieten (nur auf Klick)
+        void blocked (const juce::String& why)
+        {
+            state.setText ("BLOCKIERT", juce::dontSendNotification);
+            setStatus (why + de (" Schutzverlauf pr\xc3\xbc" "fen oder \xc2\xabIm Browser laden\xc2\xbb w\xc3\xa4hlen."), true);
+            installButton.setEnabled (false);
+            browserButton.setVisible (true);
+            chooseButton.setVisible (true);
+            closeButton.setButtonText ("Schliessen");
+        }
+
         void openBrowser()
         {
             juce::URL (info.downloadUrl).launchInDefaultBrowser();
+            browserMode = true;
             state.setText ("BROWSER", juce::dontSendNotification);
             setStatus (de ("Der Browser l\xc3\xa4" "dt ") + info.assetName
                          + de (" in den Download-Ordner. Shifted findet die Datei dort und pr\xc3\xbc" "ft sie."), false);
+            startTimerHz (2);
         }
 
         void chooseFile()
@@ -137,9 +259,15 @@ namespace Shifted
             juce::FileInputStream fis (f);
             if (! f.existsAsFile() || ! fis.openedOk())
             {
-                state.setText ("BLOCKIERT", juce::dontSendNotification);
-                setStatus (de ("Datei l\xc3\xa4sst sich nicht lesen (Windows-Sicherheit?). Schutzverlauf pr\xc3\xbc" "fen."), true);
+                blocked (de ("Setup ist weg oder l\xc3\xa4sst sich nicht lesen (Windows-Sicherheit?)."));
+                return false;
+            }
+            if (info.size > 0 && f.getSize() != info.size)
+            {
+                state.setText ("FALSCH", juce::dontSendNotification);
+                setStatus (de ("Gr\xc3\xb6sse stimmt nicht: ") + f.getFileName() + de (" - nicht installieren."), true);
                 installButton.setEnabled (false);
+                closeButton.setButtonText ("Schliessen");
                 return false;
             }
             const auto hash = juce::SHA256 (fis).toHexString();
@@ -148,10 +276,12 @@ namespace Shifted
                 state.setText ("FALSCH", juce::dontSendNotification);
                 setStatus (de ("Pr\xc3\xbc" "fsumme stimmt nicht: ") + f.getFileName() + de (" - nicht installieren."), true);
                 installButton.setEnabled (false);
+                closeButton.setButtonText ("Schliessen");
                 return false;
             }
             stopTimer();
             target = f;
+            progress = 1.0;
             state.setText (de ("GEPR\xc3\x9c" "FT"), juce::dontSendNotification);
             setStatus (f.getFileName() + de (" ist gepr\xc3\xbc" "ft. Vor der Installation Reaper speichern und schliessen."), false);
             installButton.setEnabled (true);
@@ -159,14 +289,45 @@ namespace Shifted
             return true;
         }
 
-        // Download-Ordner beobachten: Datei mit dem Namen aus dem Release (auch "Name (1).exe"), fertig geladen (Groesse passt)
         void timerCallback() override
+        {
+            if (browserMode)
+            {
+                watchDownloads();
+                return;
+            }
+
+            const auto rec = downloader.received.load();
+            const auto tot = downloader.total.load();
+            const int st = downloader.state.load();
+
+            if (st == Downloader::failed)
+            {
+                stopTimer();
+                blocked (downloader.error + ".");
+                return;
+            }
+
+            progress = tot > 0 ? juce::jlimit (0.0, 1.0, (double) rec / (double) tot) : -1.0;
+            state.setText (juce::String (tot > 0 ? (int) (progress * 100.0) : 0) + " %", juce::dontSendNotification);
+            setStatus (juce::String ((double) rec / 1048576.0, 1) + " von " + juce::String ((double) tot / 1048576.0, 1) + " MB", false);
+
+            if (st == Downloader::done)
+            {
+                stopTimer();
+                if (! check (target) && target.existsAsFile())
+                    target.deleteFile();                          // falsche Datei aus dem eigenen Temp-Ordner verwerfen
+            }
+        }
+
+        // Browser-Weg: Download-Ordner beobachten (auch "Name (1).exe"), fertig geladen (Groesse passt)
+        void watchDownloads()
         {
             const auto base = info.assetName.upToLastOccurrenceOf (".", false, true);
             for (const auto& f : downloadsFolder().findChildFiles (juce::File::findFiles, false, base + "*.exe"))
             {
                 if (info.size > 0 && f.getSize() != info.size)
-                    continue;                                         // noch am Laden oder andere Datei
+                    continue;
                 const auto key = f.getFullPathName() + "|" + juce::String (f.getLastModificationTime().toMilliseconds());
                 if (key == lastChecked)
                     continue;
@@ -179,12 +340,16 @@ namespace Shifted
         UpdateInfo info;
         juce::File target;
         juce::String lastChecked;
+        bool browserMode = false;
+        double progress = 0.0;
         std::unique_ptr<juce::FileChooser> chooser;
         juce::Label title, state, status;
+        juce::ProgressBar bar;
         DisplayButton browserButton { "Im Browser laden", colAusgabe };
         DisplayButton chooseButton { de ("Datei w\xc3\xa4hlen"), colInfo };
         DisplayButton installButton { "Installieren", colTransport };
         DisplayButton closeButton { "Abbrechen", colPinsel };
+        Downloader downloader;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DownloadPanel)
     };

@@ -1,5 +1,5 @@
 @echo off
-rem Shifted v0.0.2.4 · Build 7 · 2026-12-30 · Pre-Alpha
+rem Shifted v0.0.2.5 · Build 8 · 2026-12-30 · Pre-Alpha
 rem Aufbau wie build.bat von Drummed. Installer (Inno Setup) wird erstellt, wenn Inno Setup installiert ist.
 setlocal
 cd /d "%~dp0"
@@ -113,7 +113,6 @@ echo.
 echo BUILD ERFOLGREICH!  Shifted %VER% %PHASE% (Build %BLD%)
 echo Alles liegt im Ordner "fertig".
 echo.
-start "" "%cd%\fertig"
 pause
 exit /b 0
 

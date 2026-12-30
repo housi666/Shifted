@@ -1,9 +1,22 @@
-Shifted v0.0.2.4 · Build 7 · 2026-12-30
+Shifted v0.0.2.5 · Build 8 · 2026-12-30
 
 SHIFTED – CHANGELOG
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.0.2.5 · Build 8 · 30.12.2026 19:07
+- Update wieder im Plugin selbst laden (Housi, 30.12.2026, P29, Vorbild RoutedMidi DownloadWindow.h): Download mit Fortschritt
+  und Abbruch nach %TEMP%\Shifted-Update, danach Grösse und SHA-256 prüfen, erst dann «Installieren», vor dem Start nochmals prüfen.
+  Falsche Datei wird verworfen. Sperrt Windows-Sicherheit das Setup oder verschwindet es: Meldung «BLOCKIERT» und «Im Browser laden»
+  bzw. «Datei wählen» als Ausweg, nur auf Klick. Schutz wird nicht umgangen. Testschalter SHIFTED_UPDATE_TEST (alt, falsch) im UpdateChecker
+- Geprüft in der Standalone-App (gegen Release v0.0.2.4): Download und Prüfung, Abbruch (halbe Datei weg), falsche Prüfsumme
+  (Installieren gesperrt, Datei verworfen), gesperrte Datei vor dem Start (BLOCKIERT, kein Setup gestartet). Windows-Sicherheit: keine Meldung
+- Fix Standalone: Einstellungen (Fenstergrösse, automatische Update-Prüfung) gingen beim Beenden verloren, weil JUCE eine eigene Kopie
+  derselben Datei zurückschrieb (nachgestellt: 1500 x 900 war nach dem Neustart weg). Settings.h liest und schreibt jetzt über diese Kopie
+  (Vorbild Shuttered Lang.h). Geprüft: Grösse bleibt nach dem Neustart. Plugin in Reaper unverändert
+- P68: build.bat öffnet nach dem Build kein Explorer-Fenster mehr, nennt den Ordner nur
+- RoadMap: Test v0.0.2.4 durch Housi nachgeführt (Update installiert, Potis und Fenster klappen)
 
 v0.0.2.4 · Build 7 · 30.12.2026 17:54
 - Neue Rules (Claude-Rules v1.2) umgesetzt, Freigabe Housi:
