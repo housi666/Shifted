@@ -1,4 +1,4 @@
-Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Rechtstexte im Programm (UTF-8, wird beim Build eingebettet)
+Shifted v0.0.2.4 · Build 7 · 2026-12-30 · Rechtstexte im Programm (UTF-8, wird beim Build eingebettet)
 // ENTWURF von Claude (Vorlage Drummed), kein Rechtsrat. Housi prüft vor der ersten öffentlichen Veröffentlichung.
 // Aufbau: "# " = Reiter (Reihenfolge fest: Nutzungsbedingungen, Datenschutz, Lizenzen), "## " = Abschnitt.
 
@@ -53,3 +53,4 @@ VST ist eine Marke der Steinberg Media Technologies GmbH, eingetragen in Europa 
 
 ## Schriften
 Inter (The Inter Project Authors) und Russo One (Jovanny Lemonad) stehen unter der SIL Open Font License 1.1.
+Logo-Schrift: Hypik von Matt Cole Wilson, https://mattcolewilson.com/resources

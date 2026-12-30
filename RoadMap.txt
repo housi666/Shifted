@@ -1,4 +1,4 @@
-Shifted v0.0.2.3 · Build 6 · 2026-12-30 · Pre-Alpha
+Shifted v0.0.2.4 · Build 7 · 2026-12-30 · Pre-Alpha
 
 RoadMap
 =======
@@ -26,7 +26,7 @@ Pre-Alpha
 [x] Schriftzug und Icon von Housi eingebaut (F4, v0.0.2.0)
 [x] GitHub-Repo housi666/Shifted öffentlich angelegt, erster Push (F6, 30.12.2026)
 [x] Test-Release v0.0.2.3 auf GitHub angelegt (Housi: „Ja, anlegen“, 30.12.2026)
-[ ] Update im Plugin prüfen: v0.0.2.2 findet v0.0.2.3, Download, SHA-256, Installation
+[ ] Update im Plugin prüfen: installierte v0.0.2.3 findet v0.0.2.4, Download, SHA-256, Installation
 [ ] Erstes Release (macht Housi)
 
 EIGENE EINTRÄGE
@@ -59,6 +59,7 @@ ERLEDIGT
   - F1 Algorithmus: Signalsmith Stretch 1.4.0, MIT-Lizenz am Original geprüft, Lizenztext in den Rechtstexten (13.12.2026)
   - F7 Fader im Shuttered-Stil neu gebaut (v0.0.1.0, 13.12.2026, Test ausstehend)
   Klein
+  - Neue Rules: P59 Hypik-Hinweis in Rechtstexten und README.md, P65 colFormant entfernt (v0.0.2.4, Build 7, 30.12.2026)
   - F6 GitHub-Repo https://github.com/housi666/Shifted öffentlich angelegt und erster Commit gepusht (Housi: „Ja, öffentlich“, 30.12.2026)
   - Installer: kein Zurücksetzen der Reaper-Plugin-Liste mehr, Abschlussfenster «Wie weiter?» (v0.0.2.2, Build 5, 30.12.2026,
     Auftrag Housi über Shuttered-Sitzung). Mit echtem Setup noch nicht getestet

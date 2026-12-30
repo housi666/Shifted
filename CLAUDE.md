@@ -1,4 +1,4 @@
-Shifted v0.0.2.3 · Build 6 · 2026-12-30 · CLAUDE.md
+Shifted v0.0.2.4 · Build 7 · 2026-12-30 · CLAUDE.md
 
 # Shifted
 
@@ -7,11 +7,11 @@ Mix, Ausgang (Formant am 13.12.2026 entfernt). Im Carbon-Design mit allen Regelw
 Gemeinsame Regeln: ..\CLAUDE.md
 
 ## Stand
-- Pre-Alpha (Freigabe 13.12.2026). v0.0.2.3 · Build 6 (Test-Release für die Update-Funktion). Installer mit Abschlussfenster «Wie weiter?». Tonhöhe mit drei Potis (Cent, Halbtöne, Oktaven), Formant und Modus-Wahl entfernt (immer Qualität). Läuft in Reaper, Test durch Housi offen.
+- Pre-Alpha (Freigabe 13.12.2026). v0.0.2.4 · Build 7 (Hypik-Hinweis nach P59). Installer mit Abschlussfenster «Wie weiter?». Tonhöhe mit drei Potis (Cent, Halbtöne, Oktaven), Formant und Modus-Wahl entfernt (immer Qualität). Läuft in Reaper, Test durch Housi offen.
 - Alles Inhaltliche steht in RoadMap.txt: zuerst lesen. Machbarkeitsanalyse.md = Phase-0-Konzept.
 
 ## Dateien
-- RoadMap.txt, Changelog.txt, Machbarkeitsanalyse.md
+- RoadMap.txt, Changelog.txt, Machbarkeitsanalyse.md, README.md (GitHub, mit Quellenhinweisen nach P59)
 - CMakeLists.txt (Version, Build, Phase von Hand), build.bat, installer\Shifted.iss (AppId nie ändern)
 - Source\: PluginProcessor (Signalsmith Stretch, eine Engine in Qualität, Latenz, Mix, Bypass, Parameter-Kennungen nie ändern),
   PluginEditor (Hauptfenster, Entwurfsfläche „Desk“ wird als Ganzes skaliert), Controls.h (Poti aus Shuttered, Fader neu, Wertefeld),

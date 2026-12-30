@@ -1,4 +1,4 @@
-// Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Pre-Alpha (aus Drummed übernommen)
+// Shifted v0.0.2.4 · Build 7 · 2026-12-30 · Pre-Alpha (aus Drummed übernommen)
 // Gemeinsamer Display-Stil (aus RoutedMidi uebernommen): dunkel leuchtendes Glas, schraeges Glanzband,
 // Kohlefaser-Gewebe und DisplayButton (Knopf als animiertes Display). Farben Shifted siehe unten.
 #pragma once
@@ -15,7 +15,6 @@ namespace Shifted
 
     // Knopf- und LED-Farben je Aufgabe (gleiche Funktionsgruppe = gleiche Farbe)
     inline const juce::Colour colTon       (0xff8cff3c);   // Tonhoehe (Halbtoene, Cent, Oktave, Schnelltasten): Lime
-    inline const juce::Colour colFormant   (0xffb466ff);   // Formant: Violett
     inline const juce::Colour colAusgang   (0xff4dd4ff);   // Mix, Ausgang: Cyan
     inline const juce::Colour colModus     (0xffffd23a);   // Modus, Bypass: Gelb
     inline const juce::Colour colReset     (0xffff4a4a);   // Zuruecksetzen: Rot

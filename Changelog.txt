@@ -1,9 +1,14 @@
-Shifted v0.0.2.3 · Build 6 · 2026-12-30
+Shifted v0.0.2.4 · Build 7 · 2026-12-30
 
 SHIFTED – CHANGELOG
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.0.2.4 · Build 7 · 30.12.2026 17:54
+- Neue Rules (Claude-Rules v1.2) umgesetzt, Freigabe Housi:
+- P59: Quellenhinweis «Logo-Schrift: Hypik von Matt Cole Wilson» in Rechtstexte.txt (Reiter Lizenzen, Abschnitt Schriften) und im neuen README.md
+- P65: unbenutzte Farbe colFormant aus DisplayStyle.h entfernt (seit dem Entfernen des Formants ungenutzt)
 
 v0.0.2.3 · Build 6 · 30.12.2026 17:17
 - Test-Release für die Update-Funktion (Housi, 30.12.2026): installiert ist v0.0.2.2, diese Version muss im Update-Fenster erscheinen
