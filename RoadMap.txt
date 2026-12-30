@@ -32,7 +32,7 @@ Pre-Alpha
 [x] Erstes Release (v0.0.2.3, 30.12.2026)
 [x] Update im Plugin selbst laden und installieren statt über den Browser (Housi, 30.12.2026, P29, v0.0.2.5)
 [x] Fix: Standalone vergass Einstellungen beim Beenden (v0.0.2.5)
-[ ] Update über das Plugin in Reaper prüfen: installierte v0.0.2.4 lädt v0.0.2.5 selbst (Housi)
+[ ] Update in Reaper prüfen: v0.0.2.4 auf v0.0.2.5 (noch über den Browser), ab v0.0.2.5 lädt das Plugin selbst (Housi, beim nächsten Release)
 
 EIGENE EINTRÄGE
   Wichtig
