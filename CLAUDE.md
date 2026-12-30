@@ -12,7 +12,8 @@ Gemeinsame Regeln: Repo Claude-Rules (C:\Users\Admin\Documents\GitHub\Claude-Rul
 
 ## Dateien
 - RoadMap.txt, Changelog.txt, Machbarkeitsanalyse.md, README.md (GitHub, mit Quellenhinweisen nach P59)
-- CMakeLists.txt (Version, Build, Phase von Hand), build.bat, veroeffentlichen.ps1, installer\Shifted.iss (AppId nie ändern)
+- CMakeLists.txt (Version, Build, Phase von Hand), build.bat, veroeffentlichen.ps1, alte_setups.ps1 (alte Setups in den Papierkorb),
+  installer\Shifted.iss (AppId nie ändern)
 - Source\: PluginProcessor (Signalsmith Stretch, eine Engine in Qualität, Latenz, Mix, Bypass, Parameter-Kennungen nie ändern),
   PluginEditor (Hauptfenster, Entwurfsfläche „Desk“ wird als Ganzes skaliert), Controls.h (Poti aus Shuttered, Fader neu, Wertefeld),
   aus Drummed übernommen: DisplayStyle.h (Farben Shifted, windowSweep mit designRoot), CarbonLookAndFeel.h, ButtonPopup.h, Dialogs.h,

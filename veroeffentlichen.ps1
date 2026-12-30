@@ -133,13 +133,12 @@ if ($weg.Count -eq 0) {
 
 # ---------------------------------------------------------------------------
 Schritt "Lokal aufräumen (ältere Setups in den Papierkorb)"
-Add-Type -AssemblyName Microsoft.VisualBasic
-$alt = @(Get-ChildItem -LiteralPath 'installer\Output' -Filter 'Shifted-Setup-*.exe' -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne $Name })
-if ($alt.Count -eq 0) { Write-Host "  nichts aufzuräumen" }
-foreach ($f in $alt) {
-    if ($Probelauf) { Plan "$($f.FullName) in den Papierkorb legen"; continue }
-    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($f.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin')
-    Write-Host "  $($f.Name) im Papierkorb"
+# alte_setups.ps1 prüft vorher, ob der Papierkorb sicher eingeschaltet ist; sonst bleiben die Setups liegen (nie endgültig löschen)
+foreach ($o in 'fertig', 'installer\Output') {
+    $arg = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'alte_setups.ps1'), '-Ordner', $o, '-Behalten', $Name)
+    if ($Probelauf) { $arg += '-Probelauf' }
+    & powershell @arg
+    if ($LASTEXITCODE -ne 0) { Write-Host "  $LASTEXITCODE altes Setup in $o ist liegen geblieben (siehe Hinweis oben)" -ForegroundColor Yellow }
 }
 
 Write-Host ""

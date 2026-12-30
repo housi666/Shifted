@@ -94,8 +94,8 @@ if exist installer\Output rmdir /s /q installer\Output
 if errorlevel 1 goto installerfehler
 copy /y "installer\Output\*.exe" "fertig\" >nul
 if errorlevel 1 goto installerfehler
-rem --- Alte Setups in den Papierkorb (P60). Klappt das nicht, bleibt das Setup liegen und wird gemeldet ---
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -AssemblyName Microsoft.VisualBasic; $neu = 'Shifted-Setup-v%VER%-Build%BLD%.exe'; foreach ($f in @(Get-ChildItem -LiteralPath 'fertig' -Filter 'Shifted-Setup-*.exe' | Where-Object { $_.Name -ne $neu })) { try { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($f.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin'); Write-Host ('Altes Setup im Papierkorb: ' + $f.Name) } catch { Write-Host ('Hinweis: altes Setup bleibt liegen (Papierkorb ging nicht): ' + $f.Name) } }"
+rem --- Alte Setups in den Papierkorb (P60, alte_setups.ps1). Ohne sicheren Papierkorb oder bei Fehlern bleibt das Setup liegen und wird gemeldet ---
+powershell -NoProfile -ExecutionPolicy Bypass -File alte_setups.ps1 -Ordner fertig -Behalten "Shifted-Setup-v%VER%-Build%BLD%.exe"
 goto ende
 
 :keininstaller
