@@ -25,7 +25,8 @@ Pre-Alpha
 [ ] Presets
 [x] Schriftzug und Icon von Housi eingebaut (F4, v0.0.2.0)
 [x] GitHub-Repo housi666/Shifted öffentlich angelegt, erster Push (F6, 30.12.2026)
-[ ] Test-Release v0.0.2.3 für die Update-Funktion (installiert v0.0.2.2), Update im Plugin prüfen
+[x] Test-Release v0.0.2.3 auf GitHub angelegt (Housi: „Ja, anlegen“, 30.12.2026)
+[ ] Update im Plugin prüfen: v0.0.2.2 findet v0.0.2.3, Download, SHA-256, Installation
 [ ] Erstes Release (macht Housi)
 
 EIGENE EINTRÄGE
