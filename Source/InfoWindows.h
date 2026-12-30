@@ -1,4 +1,4 @@
-// Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Pre-Alpha (aus Drummed übernommen)
+// Shifted v0.0.2.6 · Build 9 · 2026-12-30 · Pre-Alpha (aus Drummed übernommen)
 // Fenster nach Regelwerk (Vorbild StageMate / RoutedMidi):
 //  - Tipps (Hinweis "Dieses Tool wurde mit Claude (KI) erstellt", Kategorien auf-/zuklappbar)
 //  - Changelog im Programm (Typen neu / besser / fix / intern)
@@ -356,8 +356,6 @@ namespace Shifted
             for (int i = 0; i < (int) sections.size(); ++i)
             {
                 auto* b = tabs.add (new DisplayButton (sections[(size_t) i].title, colInfo));
-                b->setClickingTogglesState (true);
-                b->setRadioGroupId (7);
                 b->onClick = [this, i] { show (i); };
                 addAndMakeVisible (b);
             }
@@ -386,8 +384,8 @@ namespace Shifted
         {
             if (i < 0 || i >= (int) sections.size())
                 return;
-            if (auto* b = tabs[i])
-                b->setToggleState (true, juce::dontSendNotification);
+            for (int k = 0; k < tabs.size(); ++k)            // genau ein Reiter markiert (wie RoutedMidi LegalWindow.h)
+                tabs[k]->setMarked (k == i);
 
             juce::String body = sections[(size_t) i].body;
             for (const auto& item : sections[(size_t) i].items)

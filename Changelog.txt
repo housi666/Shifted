@@ -1,9 +1,16 @@
-Shifted v0.0.2.5 · Build 8 · 2026-12-30
+Shifted v0.0.2.6 · Build 9 · 2026-12-30
 
 SHIFTED – CHANGELOG
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.0.2.6 · Build 9 · 30.12.2026 19:37
+- Fix Rechtstexte-Fenster (Hinweis aus Drummed, Housi): nach dem Wechsel blieb «Nutzungsbedingungen» zusätzlich umrandet, zwei Reiter
+  markiert (nachgestellt in der Standalone-App: der erste Reiter wurde nie abgewählt). Reiter sind keine Umschaltknöpfe mit Radio-Gruppe
+  mehr, show() markiert jeden Reiter mit setMarked (Vorbild RoutedMidi LegalWindow.h). Geprüft: alle sechs Wechsel zwischen den drei
+  Reitern, immer genau einer markiert
+- Kein eigenes Release dafür, kommt mit der nächsten Version
 
 v0.0.2.5 · Build 8 · 30.12.2026 19:07
 - Update wieder im Plugin selbst laden (Housi, 30.12.2026, P29, Vorbild RoutedMidi DownloadWindow.h): Download mit Fortschritt
