@@ -65,7 +65,8 @@ Write-Host "  sauber, Commit $($lokal.Substring(0,7)) ist auf GitHub"
 Schritt "Releases auf GitHub"
 $json = & gh release list -R $Repo --limit 200 --json tagName,publishedAt,isDraft,isPrerelease
 if ($LASTEXITCODE -ne 0) { Stopp "Release-Liste konnte nicht gelesen werden." }
-$Releases = @($json | ConvertFrom-Json | Sort-Object { [datetime]$_.publishedAt } -Descending)
+$liste = ($json -join "`n") | ConvertFrom-Json            # PowerShell 5.1 gibt die Liste als ein Objekt zurück: einzeln auspacken
+$Releases = @($liste | ForEach-Object { $_ } | Sort-Object { [datetime]$_.publishedAt } -Descending)
 foreach ($r in $Releases) { Write-Host ("  {0,-12} {1}" -f $r.tagName, $r.publishedAt) }
 $schonDa = @($Releases | Where-Object { $_.tagName -eq $Tag }).Count -gt 0
 if ($schonDa) {
@@ -100,7 +101,7 @@ if ($Probelauf) {
 } else {
     & gh release create $Tag $Setup -R $Repo --target $lokal --title $Titel --notes-file $notesDatei --latest
     if ($LASTEXITCODE -ne 0) { Stopp "Release konnte nicht angelegt werden." }
-    $asset = (& gh release view $Tag -R $Repo --json assets | ConvertFrom-Json).assets | Where-Object { $_.name -eq $Name }
+    $asset = ((& gh release view $Tag -R $Repo --json assets) -join "`n" | ConvertFrom-Json).assets | Where-Object { $_.name -eq $Name }
     $digest = "$($asset.digest)" -replace '^sha256:', ''
     if ($digest -ne $Hash) { Stopp "SHA-256 stimmt nicht: GitHub $digest, lokal $Hash. Release $Tag bitte prüfen (wurde nicht gelöscht)." }
     Write-Host "  Release $Tag angelegt, SHA-256 stimmt"
