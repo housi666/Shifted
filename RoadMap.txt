@@ -37,7 +37,10 @@ EIGENE EINTRÄGE
   -
 
   Optional
-  -
+  - Evtl. die gemeinsamen Mauszeiger einbauen (Housi, 30.12.2026, über Shuttered-Chat). Ordner ..\Cursors: hand_open, hand_closed,
+    hand_point, crosshair, hitmarker (SVG), in JUCE noch nicht getestet. Vorbild ..\Shuttered\Source\CursorTheme.h: Hände viewBox 32,
+    Ausschnitt 7 6 20 20, Klickpunkt bei 32 px offen 14/18, geschlossen 15/19, zeigend 13/3, Fadenkreuz 27 × 27 Mitte,
+    Hitmarker nur für die Klick-Animation. Ob und wann entscheidet Housi
 
   Zukunft
   -
