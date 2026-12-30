@@ -29,4 +29,4 @@ Gemeinsame Regeln: ..\CLAUDE.md
 - Produktakzent Lime-Grün #8cff3c. Knopffarben: Tonhöhe Lime, Mix/Ausgang Cyan, Bypass Gelb, 0-Taste Rot.
 - Mausrad: freie Fläche zoomt, über Reglern dreht es den Wert, dort zoomt Strg + Mausrad (wie Shuttered).
 - Signalsmith Stretch 1.4.0 und Signalsmith Linear (MIT) werden mit CMake FetchContent geladen. Lizenztext steht in Rechtstexte.txt (Pflicht).
-- GitHub-Repo vorgesehen: housi666/Shifted (F6).
+- GitHub-Repo: https://github.com/housi666/Shifted (öffentlich, seit 30.12.2026). Releases legt Housi an.

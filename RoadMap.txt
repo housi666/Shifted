@@ -24,7 +24,8 @@ Pre-Alpha
 [ ] Test in Reaper durch Housi: Klang im Vergleich zu ReaPitch, Latenz, Bedienung, Zoom, Fenster
 [ ] Presets
 [x] Schriftzug und Icon von Housi eingebaut (F4, v0.0.2.0)
-[ ] GitHub-Repo housi666/Shifted (F6), danach erstes Release
+[x] GitHub-Repo housi666/Shifted öffentlich angelegt, erster Push (F6, 30.12.2026)
+[ ] Erstes Release (macht Housi)
 
 EIGENE EINTRÄGE
   Wichtig
@@ -40,7 +41,6 @@ EIGENE EINTRÄGE
   -
 
 OFFEN
-  F6 GitHub-Repo housi666/Shifted anlegen (macht Housi) (C)
   F7 Fader: neu im Shuttered-Stil gebaut (LED-Kette links der Schiene, Kappe wie der Knopf, Wertefeld). Im Test beurteilen (C)
   F9 Vorschlag fürs Regelwerk: Controls.h (Poti und Fader im Shuttered-Stil als eigene Datei) als Vorlage für künftige Audio-Plugins (C)
 
@@ -57,6 +57,7 @@ ERLEDIGT
   - F1 Algorithmus: Signalsmith Stretch 1.4.0, MIT-Lizenz am Original geprüft, Lizenztext in den Rechtstexten (13.12.2026)
   - F7 Fader im Shuttered-Stil neu gebaut (v0.0.1.0, 13.12.2026, Test ausstehend)
   Klein
+  - F6 GitHub-Repo https://github.com/housi666/Shifted öffentlich angelegt und erster Commit gepusht (Housi: „Ja, öffentlich“, 30.12.2026)
   - Installer: kein Zurücksetzen der Reaper-Plugin-Liste mehr, Abschlussfenster «Wie weiter?» (v0.0.2.2, Build 5, 30.12.2026,
     Auftrag Housi über Shuttered-Sitzung). Mit echtem Setup noch nicht getestet
   - F10 Modus-Wahl entfernt, immer Qualität (Housi, 13.12.2026: keine Live-Verwendung geplant). Damit entfällt auch F8
