@@ -4,7 +4,7 @@ Shifted v0.0.2.4 · Build 7 · 2026-12-30 · CLAUDE.md
 
 Pitch Shifter als VST3 + Standalone (Windows, Reaper). Ersatz für ReaPitch im Alltag: Tonhöhe in Cent, Halbtönen und Oktaven,
 Mix, Ausgang (Formant am 13.12.2026 entfernt). Im Carbon-Design mit allen Regelwerk-Elementen.
-Gemeinsame Regeln: ..\CLAUDE.md
+Gemeinsame Regeln: Repo Claude-Rules (C:\Users\Admin\Documents\GitHub\Claude-Rules), CLAUDE.md und Plugins\CLAUDE.md
 
 ## Stand
 - Pre-Alpha (Freigabe 13.12.2026). v0.0.2.4 · Build 7 (Hypik-Hinweis nach P59). Installer mit Abschlussfenster «Wie weiter?». Tonhöhe mit drei Potis (Cent, Halbtöne, Oktaven), Formant und Modus-Wahl entfernt (immer Qualität). Läuft in Reaper, Test durch Housi offen.
@@ -29,4 +29,6 @@ Gemeinsame Regeln: ..\CLAUDE.md
 - Produktakzent Lime-Grün #8cff3c. Knopffarben: Tonhöhe Lime, Mix/Ausgang Cyan, Bypass Gelb, 0-Taste Rot.
 - Mausrad: freie Fläche zoomt, über Reglern dreht es den Wert, dort zoomt Strg + Mausrad (wie Shuttered).
 - Signalsmith Stretch 1.4.0 und Signalsmith Linear (MIT) werden mit CMake FetchContent geladen. Lizenztext steht in Rechtstexte.txt (Pflicht).
-- GitHub-Repo: https://github.com/housi666/Shifted (öffentlich, seit 30.12.2026). Releases legt Housi an.
+- GitHub-Repo: https://github.com/housi666/Shifted (öffentlich, seit 30.12.2026).
+- Releases: Claude darf bauen, committen, pushen und Releases selbst anlegen (Housi, 30.12.2026; P25 aufgehoben).
+  Ablauf: build.bat, Defender-Prüfung, Commit, Push, Release mit dem Setup aus „fertig“, SHA-256 von Release und Setup vergleichen.
