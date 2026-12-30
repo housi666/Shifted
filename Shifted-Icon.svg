@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shifted v0.0.2.0 · Build 3 · 2026-12-13 · Programm-Icon (aus "Shifted Schriftzug und Icon.svg", Pfad path3 "SD") -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35383e"/>
+      <stop offset="1" stop-color="#1a1c1f"/>
+    </linearGradient>
+    <linearGradient id="sd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8ff9e"/>
+      <stop offset="0.55" stop-color="#8cff3c"/>
+      <stop offset="1" stop-color="#3fc81e"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="24" fill="url(#bg)" stroke="#050608" stroke-width="3"/>
+  <path fill="url(#sd)" transform="translate(60,60) scale(1.04) translate(-71.456,-148.871)" d="m 68.827452,140.10506 h 14.040524 l 3.492492,-3.49249 H 60.643026 l -16.368852,16.33357 h 14.040524 l -4.691934,4.69194 H 39.617518 l -3.492492,3.49249 H 61.80719 l 8.184426,-8.18443 h 0.03528 l 3.492492,-3.49249 H 59.478862 Z m 30.938537,-3.49249 H 88.089071 l -3.52777,3.52777 -20.99023,20.99023 h 25.682164 l 17.533015,-17.49774 z m -18.69718,21.02551 h -2.328328 l 17.497738,-17.49774 h 2.363606 z"/>
+</svg>

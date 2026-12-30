@@ -1,0 +1,6 @@
+// Shifted – wird beim Build automatisch erzeugt (Version, Build und Phase aus CMakeLists.txt), nicht von Hand aendern
+#pragma once
+
+#define SHIFTED_VERSION "@PROJECT_VERSION@"
+#define SHIFTED_BUILD   "@SHIFTED_BUILD@"
+#define SHIFTED_PHASE   "@SHIFTED_PHASE@"

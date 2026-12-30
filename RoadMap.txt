@@ -1,0 +1,70 @@
+Shifted v0.0.2.2 · Build 5 · 2026-12-30 · Pre-Alpha
+
+RoadMap
+=======
+Legende: [ ] offen  [x] erledigt  (C) = von Claude ergänzt
+
+FAHRPLAN
+--------
+Phase 0 – Konzept
+[x] Name: Shifted (Housi, 13.12.2026)
+[x] Projektordner: Desktop\Claude Plugins\Shifted
+[x] Fader und Potis ähnlich Shuttered (Housi, 13.12.2026)
+[x] Machbarkeitsanalyse und Konzept (Machbarkeitsanalyse.md) (C)
+[x] Freigabe für Implementierung (Housi, 13.12.2026): Signalsmith Stretch (F1), Akzent Lime-Grün #8cff3c (F2)
+
+Pre-Alpha
+[x] Plugin-Gerüst VST3 + Standalone wie Drummed: Carbon, Zoom, Fusszeile, Phasen-Abzeichen, Update-Funktion,
+    Tipps, Support, Rechtstexte, Changelog im Programm (v0.0.1.0, Build 2)
+[x] Pitch-Engine: Halbtöne, Cent, Oktaven, Schnellwahl, Mix, Ausgang, Bypass, Latenz an Reaper melden (v0.0.1.0)
+[x] Formant verschieben und „Formant halten“ (v0.0.1.0), wieder entfernt (Housi, 13.12.2026: nicht gebraucht, v0.0.2.0)
+[x] Modus Qualität / Schnell (v0.0.1.0, F3 vorgezogen, da mit derselben Bibliothek ohne Mehraufwand) – wieder entfernt, immer Qualität (Housi, 13.12.2026, v0.0.2.1)
+[x] Läuft in Reaper (Housi, 13.12.2026)
+[x] Tonhöhe mit drei gleich grossen Potis Cent, Halbtöne ±12, Oktaven ±2 in einer Reihe, Potis dreidimensionaler (v0.0.2.0)
+[ ] Test in Reaper durch Housi: Klang im Vergleich zu ReaPitch, Latenz, Bedienung, Zoom, Fenster
+[ ] Presets
+[x] Schriftzug und Icon von Housi eingebaut (F4, v0.0.2.0)
+[ ] GitHub-Repo housi666/Shifted (F6), danach erstes Release
+
+EIGENE EINTRÄGE
+  Wichtig
+  -
+
+  Mittel
+  -
+
+  Optional
+  -
+
+  Zukunft
+  -
+
+OFFEN
+  F6 GitHub-Repo housi666/Shifted anlegen (macht Housi) (C)
+  F7 Fader: neu im Shuttered-Stil gebaut (LED-Kette links der Schiene, Kappe wie der Knopf, Wertefeld). Im Test beurteilen (C)
+  F9 Vorschlag fürs Regelwerk: Controls.h (Poti und Fader im Shuttered-Stil als eigene Datei) als Vorlage für künftige Audio-Plugins (C)
+
+ZUKUNFT
+  - MIDI-gesteuerte Tonhöhe (Harmonizer)
+  - Live-Modus mit wenig Latenz zum Einspielen, falls später gebraucht (Modus „Schnell“ gab es bis v0.0.2.0)
+
+ERLEDIGT
+  Gross
+  - Pitch-Engine mit Signalsmith Stretch, zwei Modi, Formant (v0.0.1.0, Build 2, 13.12.2026, Test ausstehend)
+  - Plugin-Gerüst mit allen Grundfunktionen aus Drummed (v0.0.1.0, Build 2, 13.12.2026, Test ausstehend)
+  Mittel
+  - Tonhöhe auf drei Potis umgebaut, Formant entfernt, Potis dreidimensionaler (v0.0.2.0, Build 3, 13.12.2026, Test ausstehend)
+  - F1 Algorithmus: Signalsmith Stretch 1.4.0, MIT-Lizenz am Original geprüft, Lizenztext in den Rechtstexten (13.12.2026)
+  - F7 Fader im Shuttered-Stil neu gebaut (v0.0.1.0, 13.12.2026, Test ausstehend)
+  Klein
+  - Installer: kein Zurücksetzen der Reaper-Plugin-Liste mehr, Abschlussfenster «Wie weiter?» (v0.0.2.2, Build 5, 30.12.2026,
+    Auftrag Housi über Shuttered-Sitzung). Mit echtem Setup noch nicht getestet
+  - F10 Modus-Wahl entfernt, immer Qualität (Housi, 13.12.2026: keine Live-Verwendung geplant). Damit entfällt auch F8
+    (Knacken beim Moduswechsel). Latenz ca. 150 ms, berechnet, wird an Reaper gemeldet (v0.0.2.1)
+  - F4 Schriftzug und Icon von Housi (..\Logos\Shifted.svg): Kopie „Shifted Schriftzug und Icon.svg“ im Projekt, Schriftzug oben links
+    als Glas mit Lime-Verlauf, Programm-Icon „SD“ in Shifted-Icon.svg (v0.0.2.0, 13.12.2026)
+  - F2 Produktakzent Lime-Grün #8cff3c (13.12.2026)
+  - F3 Umfang Version 1 inkl. Modus-Wahl (13.12.2026)
+  - F5 Hauptzweck: Tonhöhe in Halbtönen und Oktaven wechseln, vorerst (Housi, 13.12.2026). Bestehende Bedienung passt:
+    Halbtöne-Poti und Oktaven-Tasten vorne, Schnellwahl −12 −7 −5 −2 −1 0 +1 +2 +5 +7 +12, „Formant halten“ aus. Keine Änderung nötig
+  - Projekt angelegt (v0.0.0.1, Build 1, 13.12.2026)

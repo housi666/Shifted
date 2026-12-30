@@ -1,0 +1,25 @@
+Shifted v0.0.2.2 · Build 5 · 2026-12-30 · Changelog im Programm (UTF-8, wird beim Build eingebettet)
+// Aufbau: "# " = Version, darunter je Zeile "- typ: Text" mit typ = neu, besser, fix oder intern. Neueste Version zuerst.
+// Nur was für Benutzer des Plugins zählt. Das vollständige Protokoll steht in Changelog.txt.
+
+# v0.0.2.2 · Build 5 · 30.12.2026
+- besser: Installer fragt nicht mehr nach der Reaper-Plugin-Liste
+- neu: Am Ende der Installation wählen: Schliessen, Reaper öffnen oder Shifted öffnen
+
+# v0.0.2.1 · Build 4 · 13.12.2026
+- besser: Modus-Wahl entfernt, Shifted arbeitet immer in bester Qualität
+- besser: Fader für Mix und Ausgang länger
+
+# v0.0.2.0 · Build 3 · 13.12.2026
+- besser: Tonhöhe mit drei gleich grossen Potis in einer Reihe: Cent, Halbtöne (±12), Oktaven (±2)
+- besser: Potis wirken dreidimensionaler
+- neu: Schriftzug und Programm-Icon
+- besser: Formant entfernt, die Oberfläche ist dadurch übersichtlicher
+
+# v0.0.1.0 · Build 2 · 13.12.2026
+- neu: Erste Version von Shifted (Pre-Alpha)
+- neu: Tonhöhe in Halbtönen (±24), Cent und Oktaven, Schnellwahl für häufige Werte
+- neu: Formant verschieben und „Formant halten“
+- neu: Mix, Ausgang, Bypass
+- neu: Modus Qualität oder Schnell, Latenz wird angezeigt und an Reaper gemeldet
+- neu: Update, Tipps, Changelog, Support & Social Media, Rechtstexte

@@ -1,0 +1,49 @@
+Shifted v0.0.2.2 · Build 5 · 2026-12-30
+
+SHIFTED – CHANGELOG
+Neueste Version zuerst. Zeiten = Schweizer Zeit
+
+** PRE-ALPHA **
+
+v0.0.2.2 · Build 5 · 30.12.2026 16:48
+- Installer (Auftrag Housi über die Shuttered-Sitzung, Vorbild Shuttered v1.4.10):
+- Option «Reaper-Plugin-Liste zurücksetzen» entfernt, reaper-vstplugins64.ini wird beim Installieren nicht mehr gelöscht
+  (beim Deinstallieren wie bisher). Shifted hatte nie einen anderen Namen, darum keine Prüfung auf alte Versionen nötig
+- Abschlussfenster «Wie weiter?» mit Schliessen (vorausgewählt), DAW öffnen (Reaper, nur wenn gefunden und Plugin installiert),
+  Standalone öffnen (nur wenn App installiert). Ersetzt die eigene Seite «Installation abgeschlossen». Start als normaler Benutzer
+- Shifted.iss jetzt UTF-8 mit BOM (Umlaute im Installer)
+
+v0.0.2.1 · Build 4 · 13.12.2026 15:19
+- Modus-Wahl entfernt, immer Qualität (Housi: keine Live-Verwendung geplant). Parameter mode gestrichen, vor dem ersten Release
+- Eine Engine statt zwei, Latenz wird einmal in prepareToPlay gesetzt (F8: Knacken beim Moduswechsel entfällt damit)
+- Fader Mix und Ausgang reichen jetzt bis über die Latenz-Zeile
+- Tipps und Changelog im Programm nachgeführt
+
+v0.0.2.0 · Build 3 · 13.12.2026 15:12
+- Wünsche Housi nach erstem Test in Reaper (läuft):
+- Formant entfernt (Poti, „Formant halten“, Anzeige, Tipp). Parameter formant und formantHold gestrichen, vor dem ersten Release
+- Tonhöhe: drei gleich grosse Potis in einer Reihe, von links Cent (±100), Halbtöne (±12, vorher ±24), Oktaven (±2, vorher Tasten)
+- Karten neu verteilt: Tonhöhe und Ausgang
+- Potis dreidimensionaler: weicher Schatten, Sockel, Flanke mit Riffelung, gewölbte Oberseite, Glanzpunkt, eingelassener Zeiger
+- Schriftzug und Icon von Housi (F4): Logos\Shifted.svg als „Shifted Schriftzug und Icon.svg“ ins Projekt kopiert, Schriftzug
+  oben links als Glas mit Lime-Verlauf und Glanzband (wie Drummed), Programm-Icon „SD“ (Shifted-Icon.svg, ersetzt den Platzhalter)
+- Tipps und Changelog im Programm nachgeführt
+
+v0.0.1.0 · Build 2 · 13.12.2026 -
+- Freigabe durch Housi: Signalsmith Stretch (MIT), Akzent Lime-Grün #8cff3c
+- Plugin-Gerüst VST3 + Standalone (JUCE 8.0.4, CMake, build.bat, Inno Setup mit eigener AppId)
+- Grundfunktionen aus Drummed übernommen: Carbon, DisplayButton mit Glanz, Knopf-Tafel-Menü, Update, Tipps, Changelog,
+  Support & Social Media, Rechtstexte, Phasen-Abzeichen, Fusszeile
+- Zoom nach Regelwerk: Entwurfsfläche 680 hoch, Breite frei (mind. 780), Mausrad zoomt, über Reglern Strg + Mausrad
+- Pitch-Engine: Halbtöne ±24, Cent ±100, Oktave ±2, Schnellwahl, Formant ±12 und „Formant halten“, Mix, Ausgang, Bypass
+- Modus Qualität (ca. 150 ms) und Schnell (ca. 60 ms), Latenz an Reaper gemeldet, trockenes Signal gleich verzögert
+- Poti mit LED-Kranz aus Shuttered, Fader neu im gleichen Stil (Controls.h)
+- Texte: Tipps.txt, ChangelogProgramm.txt, Rechtstexte.txt (mit MIT-Lizenztext Signalsmith)
+- Platzhalter-Icon Shifted-Icon.svg
+
+** PHASE 0 **
+
+v0.0.0.1 · Build 1 · 13.12.2026 12:50
+- Projekt angelegt: CLAUDE.md, RoadMap.txt, Changelog.txt, Machbarkeitsanalyse.md
+- Entscheid: Fader und Potis ähnlich Shuttered
+- Noch kein Code (wartet auf Freigabe)

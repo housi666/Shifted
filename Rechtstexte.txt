@@ -1,0 +1,55 @@
+Shifted v0.0.1.0 · Build 2 · 2026-12-13 · Rechtstexte im Programm (UTF-8, wird beim Build eingebettet)
+// ENTWURF von Claude (Vorlage Drummed), kein Rechtsrat. Housi prüft vor der ersten öffentlichen Veröffentlichung.
+// Aufbau: "# " = Reiter (Reihenfolge fest: Nutzungsbedingungen, Datenschutz, Lizenzen), "## " = Abschnitt.
+
+# Nutzungsbedingungen
+Stand: 13.12.2026 (Entwurf, Pre-Alpha)
+
+## Kostenlos
+Shifted ist kostenlos. Offizielle Bezugsquelle ist GitHub (github.com/housi666/Shifted). Für die Nutzung braucht es kein Konto und keine Zusatzsoftware.
+
+## Ohne Gewähr
+Die Software wird so zur Verfügung gestellt, wie sie ist, ohne Gewähr für Fehlerfreiheit oder Eignung für einen bestimmten Zweck. Besonders in den Phasen Pre-Alpha, Alpha und Beta können Funktionen fehlen oder Fehler auftreten. Speichere deine Projekte regelmässig. Die Nutzung erfolgt auf eigenes Risiko, soweit das Gesetz es zulässt.
+
+## Erstellt mit KI
+Dieses Tool wurde mit Claude (KI) erstellt.
+
+## Marken
+REAPER ist eine Marke von Cockos. VST ist eine Marke der Steinberg Media Technologies GmbH. Shifted steht in keiner Verbindung zu diesen Firmen.
+
+# Datenschutz
+Stand: 13.12.2026 (Entwurf, Pre-Alpha)
+
+## Keine Datensammlung
+Shifted sammelt keine persönlichen Daten, hat keine Werbung, kein Tracking und kein Benutzerkonto.
+
+## Lokale Daten
+Einstellungen (Fenstergrösse, Update-Einstellung) liegen nur auf deinem Computer im Ordner %APPDATA%\Shifted. Die Einstellungen der Regler speichert Reaper in deinem Projekt.
+
+## Verbindung zu GitHub
+Nur wenn du ein Update suchst (oder die automatische Prüfung einschaltest), fragt Shifted bei GitHub (api.github.com) die neueste Version ab. Beim Herunterladen eines Updates wird die Setup-Datei von GitHub geladen. Dabei sieht GitHub technisch bedingt deine IP-Adresse. Es gelten die Datenschutzbestimmungen von GitHub.
+
+## Links
+Die Knöpfe zu Instagram und TikTok öffnen deinen Browser. Ab dort gelten die Bestimmungen dieser Dienste.
+
+# Lizenzen
+
+## JUCE
+Shifted wurde mit dem Framework JUCE (juce.com) gebaut. Es gelten die Lizenzbedingungen von JUCE.
+
+## Signalsmith Stretch
+Die Tonhöhen-Verschiebung nutzt Signalsmith Stretch und Signalsmith Linear (Signalsmith Audio Ltd.), beide unter der MIT-Lizenz:
+
+MIT License. Signalsmith Stretch: Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd. Signalsmith Linear: Copyright (c) 2025 Signalsmith Audio.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## VST3
+VST ist eine Marke der Steinberg Media Technologies GmbH, eingetragen in Europa und anderen Ländern. Das VST3-Plugin nutzt das VST3 SDK von Steinberg.
+
+## Schriften
+Inter (The Inter Project Authors) und Russo One (Jovanny Lemonad) stehen unter der SIL Open Font License 1.1.

@@ -1,0 +1,28 @@
+Shifted v0.0.2.1 · Build 4 · 2026-12-13 · Tipps im Programm (UTF-8, wird beim Build eingebettet)
+// Aufbau: "# " = Kategorie, "## " = Tipp-Titel, darunter der Text. Nur beschreiben, was im Plugin wirklich so funktioniert.
+
+# Diese Seite: Shifted
+
+## Tonhöhe einstellen
+Drei Potis von links nach rechts: „Cent“ stimmt fein (100 Cent = 1 Halbton), „Halbtöne“ verschiebt um bis zu 12 Halbtöne nach oben oder unten, „Oktaven“ verschiebt zusätzlich um bis zu 2 Oktaven. Oben in der Anzeige steht die gesamte Verschiebung, z. B. „+3 st +12 ct“.
+
+## Schnellwahl
+Die Tasten unten in der Karte Tonhöhe setzen häufige Werte mit einem Klick: −12 (Oktave tiefer), −7, −5, −2, −1, +1, +2, +5, +7 (Quinte), +12 (Oktave höher). Dabei werden Cent und Oktave auf 0 gestellt. Die rote Taste 0 setzt alles zurück.
+
+## Regler bedienen
+Ziehen nach oben oder rechts erhöht den Wert. Das Mausrad über einem Regler dreht den Wert. Doppelklick setzt den Grundwert. Ein Klick auf das Wertefeld unter dem Regler lässt dich den Wert eintippen.
+
+## Mix und Ausgang
+Der Fader „Mix“ mischt Original und verschobenes Signal: 100 % = nur verschoben, 50 % = beides gleich laut (z. B. für einen Oktav-Effekt). Der Fader „Ausgang“ regelt die Lautstärke danach.
+
+## Latenz
+Shifted arbeitet immer in bester Qualität, auch bei Akkorden und ganzen Mixes. Das braucht etwas Zeit (Latenz, ca. 150 ms, steht über „Bypass“). Reaper gleicht die Latenz beim Abspielen automatisch aus. Zum Live-Einspielen durch Shifted ist das zu langsam.
+
+## Bypass
+„Bypass“ schaltet auf das Original um, mit weichem Übergang und gleicher Latenz. Der Bypass in Reaper schaltet dieselbe Taste.
+
+## Fenstergrösse
+Das Mausrad auf einer freien Fläche zoomt das ganze Fenster, über einem Regler geht das mit Strg + Mausrad. An der Ecke unten rechts kannst du die Grösse frei ziehen. Die Grösse bleibt beim nächsten Öffnen erhalten.
+
+## Automation
+Alle Regler und Tasten lassen sich in Reaper automatisieren, z. B. „Halbtöne“ für einen Tonhöhen-Sprung an einer bestimmten Stelle.

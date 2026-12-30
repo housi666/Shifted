@@ -1,0 +1,210 @@
+﻿; Shifted v0.0.2.2 · Build 5 · 2026-12-30 · Pre-Alpha
+; Installer fuer Shifted (Inno Setup 6 oder 7). Aufbau wie Drummed.
+; Updates: gleiche AppId -> neue Version ersetzt die alte (Einstellungen in %APPDATA%\Shifted bleiben erhalten).
+; AppVersion und AppBuild werden von build.bat automatisch uebergeben.
+#define AppName "Shifted"
+#ifndef AppVersion
+  #define AppVersion "0.0.0"
+#endif
+#ifndef AppBuild
+  #define AppBuild "dev"
+#endif
+#define Build "..\build\Shifted_artefacts\Release"
+
+[Setup]
+; AppId NIE aendern, sonst erkennt der Installer die alte Version nicht als Update
+AppId={{A138484A-5C5B-4408-A170-4B525E6E04A2}
+AppName={#AppName}
+AppVersion={#AppVersion}
+AppVerName={#AppName} {#AppVersion} (Build {#AppBuild})
+VersionInfoVersion={#AppVersion}
+AppPublisher=Housi Guntern (Instagram / TikTok @housi_666)
+AppContact=Instagram / TikTok @housi_666
+AppSupportURL=https://www.instagram.com/housi_666/
+AppCopyright=(c) Housi Guntern - Instagram / TikTok @housi_666
+VersionInfoCompany=Housi Guntern (@housi_666)
+VersionInfoCopyright=(c) Housi Guntern - Instagram / TikTok @housi_666
+VersionInfoDescription=Shifted Setup - Housi Guntern (@housi_666)
+VersionInfoProductName=Shifted
+AppPublisherURL=https://github.com/housi666/Shifted
+AppUpdatesURL=https://github.com/housi666/Shifted/releases
+DefaultDirName={autopf}\{#AppName}
+UsePreviousAppDir=yes
+UsePreviousGroup=yes
+DefaultGroupName={#AppName}
+DisableProgramGroupPage=yes
+OutputDir=Output
+OutputBaseFilename=Shifted-Setup-v{#AppVersion}-Build{#AppBuild}
+UninstallDisplayIcon={app}\{#AppName}.exe
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+PrivilegesRequired=admin
+WizardStyle=modern
+; Laufende App / Reaper erkennen und zum Schliessen auffordern
+CloseApplications=yes
+Compression=lzma2
+SolidCompression=yes
+
+[Languages]
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Types]
+Name: "full"; Description: "Komplett (App + Plugin)"
+Name: "custom"; Description: "Benutzerdefiniert"; Flags: iscustom
+
+[Components]
+Name: "app"; Description: "Standalone-App"; Types: full custom
+Name: "vst3"; Description: "VST3-Plugin (Reaper, ...)"; Types: full custom
+
+[CustomMessages]
+german.ReaperRunning=Reaper ist noch geöffnet.%n%nBitte Reaper zuerst schliessen und dann auf "Wiederholen" klicken.
+english.ReaperRunning=Reaper is still running.%n%nPlease close Reaper first, then click "Retry".
+german.FinishAsk=Wie weiter?
+english.FinishAsk=What next?
+german.FinishClose=Schliessen
+english.FinishClose=Close
+german.FinishDaw=DAW öffnen (Reaper)
+english.FinishDaw=Open DAW (Reaper)
+german.FinishApp=Standalone öffnen (Shifted)
+english.FinishApp=Open standalone (Shifted)
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Components: app
+
+[InstallDelete]
+; Altes Plugin immer komplett entfernen, bevor das neue kopiert wird (keine alten Reste)
+Type: filesandordirs; Name: "{commoncf64}\VST3\{#AppName}.vst3"
+
+[Files]
+Source: "{#Build}\Standalone\{#AppName}.exe"; DestDir: "{app}"; Components: app; Flags: ignoreversion
+Source: "{#Build}\VST3\{#AppName}.vst3\*"; DestDir: "{commoncf64}\VST3\{#AppName}.vst3"; Components: vst3; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[UninstallDelete]
+; Beim Deinstallieren Plugin und Programm entfernen und Reapers Plugin-Liste zuruecksetzen (Reaper liest beim naechsten Start neu ein).
+; Beim Installieren wird die Liste nicht mehr geloescht (Housi, 30.12.2026): Shifted hatte nie einen anderen Namen.
+Type: filesandordirs; Name: "{commoncf64}\VST3\{#AppName}.vst3"
+Type: filesandordirs; Name: "{app}"
+Type: files; Name: "{userappdata}\REAPER\reaper-vstplugins64.ini"
+
+[Icons]
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppName}.exe"; Components: app
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppName}.exe"; Tasks: desktopicon
+
+[Code]
+var
+  FinishAskLabel: TNewStaticText;
+  CloseRadio, DawRadio, AppRadio: TNewRadioButton;
+
+// Reaper muss geschlossen sein, sonst sind Plugin-Dateien gesperrt
+function InitializeSetup(): Boolean;
+begin
+  Result := True;
+  while FindWindowByClassName('REAPERwnd') <> 0 do
+  begin
+    if MsgBox(ExpandConstant('{cm:ReaperRunning}'), mbError, MB_RETRYCANCEL) = IDCANCEL then
+    begin
+      Result := False;
+      Exit;
+    end;
+  end;
+end;
+
+// ---------------------------------------------------------------------------
+// Abschlussfenster "Wie weiter?": Schliessen, DAW öffnen oder Standalone öffnen (Vorbild Shuttered v1.4.10)
+function FindReaper(): String;
+var
+  Dir: String;
+begin
+  Result := '';
+  if (RegQueryStringValue(HKLM64, 'SOFTWARE\REAPER', '', Dir) or RegQueryStringValue(HKCU, 'SOFTWARE\REAPER', '', Dir))
+     and FileExists(AddBackslash(Dir) + 'reaper.exe') then
+    Result := AddBackslash(Dir) + 'reaper.exe'
+  else if FileExists(ExpandConstant('{commonpf64}\REAPER (x64)\reaper.exe')) then
+    Result := ExpandConstant('{commonpf64}\REAPER (x64)\reaper.exe')
+  else if FileExists(ExpandConstant('{commonpf64}\REAPER\reaper.exe')) then
+    Result := ExpandConstant('{commonpf64}\REAPER\reaper.exe');
+end;
+
+function AddFinishRadio(const Text: String): TNewRadioButton;
+begin
+  Result := TNewRadioButton.Create(WizardForm);
+  Result.Parent := WizardForm.FinishedPage;
+  Result.Caption := Text;
+  Result.Visible := False;
+end;
+
+procedure InitializeWizard();
+begin
+  FinishAskLabel := TNewStaticText.Create(WizardForm);
+  FinishAskLabel.Parent := WizardForm.FinishedPage;
+  FinishAskLabel.Caption := ExpandConstant('{cm:FinishAsk}');
+  FinishAskLabel.Visible := False;
+  CloseRadio := AddFinishRadio(ExpandConstant('{cm:FinishClose}'));
+  DawRadio   := AddFinishRadio(ExpandConstant('{cm:FinishDaw}'));
+  AppRadio   := AddFinishRadio(ExpandConstant('{cm:FinishApp}'));
+  CloseRadio.Checked := True;
+end;
+
+procedure PlaceFinishRadio(Radio: TNewRadioButton; var Y: Integer);
+begin
+  Radio.SetBounds(WizardForm.FinishedLabel.Left, Y, WizardForm.FinishedLabel.Width, ScaleY(20));
+  Radio.Visible := True;
+  Y := Y + ScaleY(24);
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+var
+  Y: Integer;
+begin
+  // Verlangt Windows einen Neustart, zeigt Inno dort die eigene Auswahl
+  if (CurPageID <> wpFinished) or WizardForm.YesRadio.Visible then
+    Exit;
+
+  Y := WizardForm.FinishedLabel.Top + WizardForm.FinishedLabel.Height + ScaleY(12);
+  FinishAskLabel.Left := WizardForm.FinishedLabel.Left;
+  FinishAskLabel.Top := Y;
+  FinishAskLabel.Visible := True;
+  Y := Y + ScaleY(22);
+
+  PlaceFinishRadio(CloseRadio, Y);
+  if WizardIsComponentSelected('vst3') and (FindReaper() <> '') then
+    PlaceFinishRadio(DawRadio, Y);
+  if WizardIsComponentSelected('app') then
+    PlaceFinishRadio(AppRadio, Y);
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+var
+  Target: String;
+  ErrorCode: Integer;
+begin
+  Result := True;
+  if CurPageID <> wpFinished then
+    Exit;
+
+  Target := '';
+  if DawRadio.Visible and DawRadio.Checked then
+    Target := FindReaper()
+  else if AppRadio.Visible and AppRadio.Checked then
+    Target := ExpandConstant('{app}\{#AppName}.exe');
+
+  // Als normaler Benutzer starten, nicht mit den Administratorrechten des Installers
+  if Target <> '' then
+    if not ExecAsOriginalUser(Target, '', ExtractFileDir(Target), SW_SHOWNORMAL, ewNoWait, ErrorCode) then
+      MsgBox(SysErrorMessage(ErrorCode), mbError, MB_OK);
+end;
+
+// Deinstallieren: Reaper muss ebenfalls geschlossen sein
+function InitializeUninstall(): Boolean;
+begin
+  Result := True;
+  while FindWindowByClassName('REAPERwnd') <> 0 do
+  begin
+    if MsgBox(ExpandConstant('{cm:ReaperRunning}'), mbError, MB_RETRYCANCEL) = IDCANCEL then
+    begin
+      Result := False;
+      Exit;
+    end;
+  end;
+end;

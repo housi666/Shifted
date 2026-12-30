@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="193.74515mm"
+   height="68.650368mm"
+   viewBox="0 0 193.74515 68.650368"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="Shifted.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.71891835"
+     inkscape:cx="260.80848"
+     inkscape:cy="212.12423"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Ebene 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-36.125,-92.480199)">
+    <g
+       id="text1"
+       style="font-size:35.2777px;font-family:Hypik;-inkscape-font-specification:Hypik;stroke-width:0.264583"
+       aria-label="SHIFTED&#10;SD">
+      <path
+         d="m 68.827452,96.007939 h 14.040524 l 3.492492,-3.492492 H 60.643026 L 44.274174,108.84902 h 14.040524 l -4.691934,4.69194 H 39.617518 l -3.492492,3.49249 H 61.80719 l 8.184426,-8.18443 h 0.03528 l 3.492492,-3.49249 H 59.478862 Z M 102.09432,92.515447 89.253235,105.35653 H 86.924907 L 99.765989,92.515447 H 88.089071 l -24.518,24.518003 h 11.676918 l 8.184426,-8.18443 h 2.328328 l -8.184426,8.18443 H 89.253235 L 113.77124,92.515447 Z m 13.40554,0 -24.518,24.518003 h 11.67692 l 24.518,-24.518003 z m 21.62525,3.52777 h 14.04052 l 3.49249,-3.52777 h -25.71744 l -24.518,24.518003 h 11.67692 l 8.18442,-8.18443 h 14.04053 l 3.49249,-3.49249 h -14.04052 z m 19.19106,-3.52777 -3.49249,3.492492 h 8.14915 l -20.99024,21.025511 h 11.67692 l 16.33358,-16.33358 4.65665,-4.691931 h 5.8561 l 3.49249,-3.492492 z m 36.79462,16.333573 16.33358,-16.333573 h -25.71744 l -24.518,24.518003 h 25.68216 l 3.52777,-3.49249 h -14.04052 l 4.69193,-4.69194 z m -1.19944,-12.805803 h 2.32833 l -9.31331,9.313313 h -2.36361 z m 30.93855,-3.52777 h -11.67692 l -3.52777,3.52777 -20.99023,20.990233 h 25.68216 l 17.53302,-17.497741 z m -18.69718,21.025513 h -2.32833 l 17.49774,-17.497743 h 2.3636 z"
+         id="path2" />
+      <path
+         d="m 68.827452,140.10506 h 14.040524 l 3.492492,-3.49249 H 60.643026 l -16.368852,16.33357 h 14.040524 l -4.691934,4.69194 H 39.617518 l -3.492492,3.49249 H 61.80719 l 8.184426,-8.18443 h 0.03528 l 3.492492,-3.49249 H 59.478862 Z m 30.938537,-3.49249 H 88.089071 l -3.52777,3.52777 -20.99023,20.99023 h 25.682164 l 17.533015,-17.49774 z m -18.69718,21.02551 h -2.328328 l 17.497738,-17.49774 h 2.363606 z"
+         id="path3" />
+    </g>
+  </g>
+</svg>

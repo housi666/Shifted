@@ -1,0 +1,32 @@
+Shifted v0.0.2.2 · Build 5 · 2026-12-30 · CLAUDE.md
+
+# Shifted
+
+Pitch Shifter als VST3 + Standalone (Windows, Reaper). Ersatz für ReaPitch im Alltag: Tonhöhe in Cent, Halbtönen und Oktaven,
+Mix, Ausgang (Formant am 13.12.2026 entfernt). Im Carbon-Design mit allen Regelwerk-Elementen.
+Gemeinsame Regeln: ..\CLAUDE.md
+
+## Stand
+- Pre-Alpha (Freigabe 13.12.2026). v0.0.2.2 · Build 5: Installer mit Abschlussfenster «Wie weiter?». Tonhöhe mit drei Potis (Cent, Halbtöne, Oktaven), Formant und Modus-Wahl entfernt (immer Qualität). Läuft in Reaper, Test durch Housi offen.
+- Alles Inhaltliche steht in RoadMap.txt: zuerst lesen. Machbarkeitsanalyse.md = Phase-0-Konzept.
+
+## Dateien
+- RoadMap.txt, Changelog.txt, Machbarkeitsanalyse.md
+- CMakeLists.txt (Version, Build, Phase von Hand), build.bat, installer\Shifted.iss (AppId nie ändern)
+- Source\: PluginProcessor (Signalsmith Stretch, eine Engine in Qualität, Latenz, Mix, Bypass, Parameter-Kennungen nie ändern),
+  PluginEditor (Hauptfenster, Entwurfsfläche „Desk“ wird als Ganzes skaliert), Controls.h (Poti aus Shuttered, Fader neu, Wertefeld),
+  aus Drummed übernommen: DisplayStyle.h (Farben Shifted, windowSweep mit designRoot), CarbonLookAndFeel.h, ButtonPopup.h, Dialogs.h,
+  InfoWindows.h, UpdateChecker.h, UpdateWindow.h, Settings.h (%APPDATA%\Shifted), Umlaut.h (Umlaute als UTF-8-Escape mit de())
+- Tipps.txt, ChangelogProgramm.txt, Rechtstexte.txt: Texte der Fenster (UTF-8, eingebettet). Bei jeder Version für Benutzer
+  einen Eintrag in ChangelogProgramm.txt ergänzen; Tipps nur zu Funktionen, die es wirklich gibt.
+- „Shifted Schriftzug und Icon.svg“ (Kopie aus ..\Logos\Shifted.svg, Pfad path2 = Schriftzug), Shifted-Icon.svg = Programm-Icon „SD“ (path3)
+
+## Versionsregel
+- Vierstellig vX.Y.Z.R (wie Drummed, neue Projekte ab 23.11.2026): die letzten beiden Zahlen erhöht Claude automatisch, die ersten beiden bestimmt Housi.
+- Jede Änderung: neuer Eintrag in Changelog.txt, Build +1, Kopfzeilen aller geänderten Dateien nachführen.
+
+## Wichtig zu wissen
+- Produktakzent Lime-Grün #8cff3c. Knopffarben: Tonhöhe Lime, Mix/Ausgang Cyan, Bypass Gelb, 0-Taste Rot.
+- Mausrad: freie Fläche zoomt, über Reglern dreht es den Wert, dort zoomt Strg + Mausrad (wie Shuttered).
+- Signalsmith Stretch 1.4.0 und Signalsmith Linear (MIT) werden mit CMake FetchContent geladen. Lizenztext steht in Rechtstexte.txt (Pflicht).
+- GitHub-Repo vorgesehen: housi666/Shifted (F6).
