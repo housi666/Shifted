@@ -1,9 +1,22 @@
-Shifted v0.0.2.6 · Build 9 · 2026-12-30
+Shifted v0.0.2.7 · Build 10 · 2026-12-30
 
 SHIFTED – CHANGELOG
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.0.2.7 · Build 10 · 30.12.2026 20:33
+- Wünsche von Housi (30.12.2026) im Fenster umgesetzt:
+- Tipps: Hinweis «Dieses Tool wurde mit Claude (KI) erstellt» oben im Fenster entfernt (Zeile fällt ganz weg)
+- Wertefelder unter den Potis ohne Einheit (ct, st, Okt). Nur im Fenster, die Parameter in Reaper zeigen weiter die Einheit
+- Karte «Ausgang» heisst jetzt «Mixer» (der Fader «Ausgang» behält seinen Namen)
+- Fader-LEDs farbig: unten (leer) Blau, oben (voll) Grün, dazwischen Violett, Rot, Orange, Gelb
+- Latenz-Zeile über Bypass entfernt (Latenz wird weiter an Reaper gemeldet)
+- Mix-Fader: oben «SHIFTED», unten «DAW»
+- Fix: Faderkappe ragte ganz unten ins Wertefeld. Kappe und LED-Kette nutzen jetzt denselben Weg, JUCE hält die halbe Kappe frei
+  (getSliderThumbRadius), Platz für die Beschriftungen über getSliderLayout (topGap, bottomGap)
+- Tipps «Mix und Ausgang» und «Latenz» nachgeführt
+- Geprüft auf Bildschirmfotos der Standalone-App: Grundwerte und beide Fader ganz unten
 
 v0.0.2.6 · Build 9 · 30.12.2026 19:37
 - Fix Rechtstexte-Fenster (Hinweis aus Drummed, Housi): nach dem Wechsel blieb «Nutzungsbedingungen» zusätzlich umrandet, zwei Reiter

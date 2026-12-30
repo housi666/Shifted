@@ -1,4 +1,4 @@
-// Shifted v0.0.2.5 · Build 8 · 2026-12-30 · Pre-Alpha
+// Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Pre-Alpha
 #include "PluginEditor.h"
 #include "InfoWindows.h"
 #include "UpdateWindow.h"
@@ -85,6 +85,12 @@ ShiftedEditor::ShiftedEditor (ShiftedProcessor& p)
                         de ("Oktaven: \xe2\x88\x92" "2 bis +2, eine Oktave = 12 Halbt\xc3\xb6ne zus\xc3\xa4tzlich. Doppelklick = 0"), 0.0);
     sOct->getProperties().set ("ledCount", 5);
 
+    // Wertefelder unter den Potis ohne Einheit (Housi, 30.12.2026); Reaper zeigt die Parameter weiter mit Einheit
+    for (auto* k : { sCents, sSemis, sOct })
+        k->textFromValueFunction = [] (double v) { return signedInt (juce::roundToInt (v)); };
+    for (auto* k : { sCents, sSemis, sOct })
+        k->updateText();
+
     for (int v : { -12, -7, -5, -2, -1, 0, 1, 2, 5, 7, 12 })
     {
         const auto tip = v == 0 ? de ("Alles auf 0: Halbt\xc3\xb6ne, Cent und Oktave zur\xc3\xbc" "cksetzen")
@@ -100,6 +106,11 @@ ShiftedEditor::ShiftedEditor (ShiftedProcessor& p)
     sOut = &makeSlider (ParamID::output, colAusgang, false, true,
                         de ("Ausgang: Lautst\xc3\xa4rke nach Shifted, \xe2\x88\x92" "24 bis +12 dB. Doppelklick = 0 dB"), 0.0);
     sOut->getProperties().set ("zero", 0.0);
+    for (auto* f : { sMix, sOut })                               // Platz fuer SHIFTED oben und DAW unten (Mix), beide gleich hoch
+    {
+        f->getProperties().set ("topGap", 18);
+        f->getProperties().set ("bottomGap", 18);
+    }
 
     bBypass = &makeButton ("Bypass", colModus, de ("Bypass: Originalsignal (gleiche Latenz, weicher \xc3\x9c" "bergang). Entspricht dem Bypass in Reaper"));
     bBypass->setClickingTogglesState (true);
@@ -273,13 +284,12 @@ void ShiftedEditor::layoutDesk()
     {
         const auto c = A.cardOut;
         const float half = (c.getWidth() - 28.0f - 12.0f) * 0.5f;
-        const float fy = c.getY() + 58.0f, fh = c.getBottom() - 14.0f - 40.0f - 30.0f - 16.0f - fy;   // bis ueber die Latenz-Zeile
+        const float fy = c.getY() + 58.0f, fh = c.getBottom() - 14.0f - 40.0f - 16.0f - fy;           // bis ueber Bypass
         sMix->setTextBoxStyle (juce::Slider::TextBoxBelow, false, juce::roundToInt (juce::jmin (half, 90.0f)), 28);
         sOut->setTextBoxStyle (juce::Slider::TextBoxBelow, false, juce::roundToInt (juce::jmin (half, 90.0f)), 28);
         place (*sMix, { c.getX() + 14.0f, fy, half, fh });
         place (*sOut, { c.getX() + 14.0f + half + 12.0f, fy, half, fh });
 
-        A.latency = { c.getX() + 14.0f, c.getBottom() - 14.0f - 40.0f - 30.0f, c.getWidth() - 28.0f, 18.0f };
         place (*bBypass, { c.getX() + 14.0f, c.getBottom() - 14.0f - 40.0f, c.getWidth() - 28.0f, 40.0f });
     }
 
@@ -383,7 +393,7 @@ void ShiftedEditor::paintDesk (juce::Graphics& g)
         drawScreen (g, c, 10.0f);
 
     drawSection (g, { A.cardTon.getX() + 14.0f, A.cardTon.getY() + 10.0f, 200.0f, 16.0f }, de ("Tonh\xc3\xb6he"), colTon);
-    drawSection (g, { A.cardOut.getX() + 14.0f, A.cardOut.getY() + 10.0f, 200.0f, 16.0f }, "Ausgang", colAusgang);
+    drawSection (g, { A.cardOut.getX() + 14.0f, A.cardOut.getY() + 10.0f, 200.0f, 16.0f }, "Mixer", colAusgang);
 
     // Anzeige der gesamten Verschiebung
     drawGlass (g, A.display, 8.0f, colTon);
@@ -414,17 +424,22 @@ void ShiftedEditor::paintDesk (juce::Graphics& g)
     caption (*sMix, "Mix");
     caption (*sOut, "Ausgang");
     {
+        // Mix-Fader: oben SHIFTED (nur verschoben), unten DAW (nur Originalsignal) (Housi, 30.12.2026)
+        g.setColour (dimCol);
+        g.setFont (interFont (10.5f, true));
+        const auto b = sMix->getBounds().toFloat();
+        g.drawText ("SHIFTED", juce::Rectangle<float> (b.getX() - 10.0f, b.getY(), b.getWidth() + 20.0f, 16.0f),
+                    juce::Justification::centred, false);
+        g.drawText ("DAW", juce::Rectangle<float> (b.getX() - 10.0f, b.getBottom() - 28.0f - 17.0f, b.getWidth() + 20.0f, 16.0f),
+                    juce::Justification::centred, false);
+    }
+    {
         g.setColour (silkCol);
         g.setFont (interFont (12.0f, true));
         const auto q = quickButtons.front().second->getBounds().toFloat();
         g.drawText ("SCHNELLWAHL", juce::Rectangle<float> (q.getX(), q.getY() - 22.0f, 200.0f, 16.0f), juce::Justification::centredLeft, false);
     }
 
-    // Latenz
-    g.setColour (dimCol);
-    g.setFont (interFont (12.0f));
-    g.drawText ("Latenz " + juce::String (juce::roundToInt (processor.latencyMs())) + de (" ms (Reaper gleicht sie aus)"),
-                A.latency, juce::Justification::centred, false);
 
     // Fusszeile nach Regelwerk
     g.setColour (mutedCol);
@@ -443,13 +458,12 @@ void ShiftedEditor::timerCallback()
 {
     updateMarks();
 
-    // Anzeige (Verschiebung, Latenz) nur neu zeichnen, wenn sich etwas geaendert hat
-    const auto key = shiftText (processor.totalSemitones()) + juce::String (processor.latencyMs());
+    // Anzeige (Verschiebung) nur neu zeichnen, wenn sich etwas geaendert hat
+    const auto key = shiftText (processor.totalSemitones());
     if (key != lastDisplay)
     {
         lastDisplay = key;
-        desk.repaint (A.display.getUnion (A.latency).expanded (4.0f).toNearestInt());
-        desk.repaint (A.latency.expanded (4.0f).toNearestInt());
+        desk.repaint (A.display.expanded (4.0f).toNearestInt());
     }
 
     // Glanzband: nur den Streifen neu zeichnen, ueber den es gerade laeuft

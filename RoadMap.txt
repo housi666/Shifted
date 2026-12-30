@@ -1,4 +1,4 @@
-Shifted v0.0.2.6 · Build 9 · 2026-12-30 · Pre-Alpha
+Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Pre-Alpha
 
 RoadMap
 =======
@@ -33,6 +33,7 @@ Pre-Alpha
 [x] Update im Plugin selbst laden und installieren statt über den Browser (Housi, 30.12.2026, P29, v0.0.2.5)
 [x] Fix: Standalone vergass Einstellungen beim Beenden (v0.0.2.5)
 [x] Fix: Rechtstexte-Fenster markierte zwei Reiter (v0.0.2.6)
+[x] Fenster nach Housis Wünschen: Mixer, SHIFTED/DAW, farbige Fader-LEDs, ohne Einheiten, Latenz und KI-Hinweis (v0.0.2.7)
 [x] Update im Plugin geprüft: v0.0.2.5 lädt v0.0.2.6 selbst und installiert (Housi, 30.12.2026)
 
 EIGENE EINTRÄGE

@@ -1,4 +1,4 @@
-Shifted v0.0.2.1 · Build 4 · 2026-12-13 · Tipps im Programm (UTF-8, wird beim Build eingebettet)
+Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Tipps im Programm (UTF-8, wird beim Build eingebettet)
 // Aufbau: "# " = Kategorie, "## " = Tipp-Titel, darunter der Text. Nur beschreiben, was im Plugin wirklich so funktioniert.
 
 # Diese Seite: Shifted
@@ -12,11 +12,11 @@ Die Tasten unten in der Karte Tonhöhe setzen häufige Werte mit einem Klick: �
 ## Regler bedienen
 Ziehen nach oben oder rechts erhöht den Wert. Das Mausrad über einem Regler dreht den Wert. Doppelklick setzt den Grundwert. Ein Klick auf das Wertefeld unter dem Regler lässt dich den Wert eintippen.
 
-## Mix und Ausgang
-Der Fader „Mix“ mischt Original und verschobenes Signal: 100 % = nur verschoben, 50 % = beides gleich laut (z. B. für einen Oktav-Effekt). Der Fader „Ausgang“ regelt die Lautstärke danach.
+## Mixer: Mix und Ausgang
+In der Karte „Mixer“ mischt der Fader „Mix“ Original und verschobenes Signal: oben „SHIFTED“ (100 % = nur verschoben), unten „DAW“ (0 % = nur das Original aus der DAW), 50 % = beides gleich laut (z. B. für einen Oktav-Effekt). Der Fader „Ausgang“ regelt die Lautstärke danach. Die LEDs neben den Fadern wechseln von Blau (leer) über verschiedene Farben zu Grün (voll).
 
 ## Latenz
-Shifted arbeitet immer in bester Qualität, auch bei Akkorden und ganzen Mixes. Das braucht etwas Zeit (Latenz, ca. 150 ms, steht über „Bypass“). Reaper gleicht die Latenz beim Abspielen automatisch aus. Zum Live-Einspielen durch Shifted ist das zu langsam.
+Shifted arbeitet immer in bester Qualität, auch bei Akkorden und ganzen Mixes. Das braucht etwas Zeit (Latenz, ca. 150 ms). Reaper gleicht die Latenz beim Abspielen automatisch aus. Zum Live-Einspielen durch Shifted ist das zu langsam.
 
 ## Bypass
 „Bypass“ schaltet auf das Original um, mit weichem Übergang und gleicher Latenz. Der Bypass in Reaper schaltet dieselbe Taste.

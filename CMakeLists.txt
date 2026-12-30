@@ -1,4 +1,4 @@
-# Shifted v0.0.2.6 · Build 9 · 2026-12-30 · Pre-Alpha
+# Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Pre-Alpha
 # Aufbau wie Drummed und Shuttered (JUCE 8.0.4, VST3 + Standalone, Windows).
 cmake_minimum_required(VERSION 3.24)
 
@@ -10,8 +10,8 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 #    - die letzten beiden Zahlen erhoeht Claude automatisch, die ersten beiden bestimmt Housi
 #  BUILD: fortlaufend von Hand hochzaehlen (Regelwerk, keine Zeitstempel)
 # =====================================================================
-project(Shifted VERSION 0.0.2.6)
-set(SHIFTED_BUILD 9)
+project(Shifted VERSION 0.0.2.7)
+set(SHIFTED_BUILD 10)
 set(SHIFTED_PHASE PreAlpha)
 
 message(STATUS "Shifted v${PROJECT_VERSION} ${SHIFTED_PHASE} (Build ${SHIFTED_BUILD})")

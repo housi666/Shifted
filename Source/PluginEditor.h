@@ -1,4 +1,4 @@
-// Shifted v0.0.2.1 · Build 4 · 2026-12-13 · Pre-Alpha
+// Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Pre-Alpha
 // Hauptfenster: Carbon-Pult mit zwei Karten (Tonhoehe mit drei Potis Cent, Halbtoene, Oktaven; Ausgang), Kopfzeile (Schriftzug, Phase, Tipps, Menue),
 // Fusszeile. Zoom nach Regelwerk: alle Regler liegen auf einer Entwurfsflaeche (Hoehe 680, Breite frei, mindestens 780),
 // die als Ganzes skaliert wird. Grundfunktionen (Update, Tipps, Changelog, Support, Rechtstexte) aus Drummed.
@@ -42,7 +42,7 @@ private:
 
     struct Layout
     {
-        juce::Rectangle<float> header, desk, cardTon, cardOut, display, latency, footer;
+        juce::Rectangle<float> header, desk, cardTon, cardOut, display, footer;
     };
 
     void timerCallback() override;

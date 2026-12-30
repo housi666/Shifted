@@ -1,6 +1,6 @@
-// Shifted v0.0.2.6 · Build 9 · 2026-12-30 · Pre-Alpha (aus Drummed übernommen)
+// Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Pre-Alpha
 // Fenster nach Regelwerk (Vorbild StageMate / RoutedMidi):
-//  - Tipps (Hinweis "Dieses Tool wurde mit Claude (KI) erstellt", Kategorien auf-/zuklappbar)
+//  - Tipps (Kategorien auf-/zuklappbar, KI-Hinweis entfernt: Housi 30.12.2026)
 //  - Changelog im Programm (Typen neu / besser / fix / intern)
 //  - Support & Social Media (Instagram, TikTok housi_666, Rechtstexte)
 //  - Rechtstexte (Nutzungsbedingungen, Datenschutz, Lizenzen)
@@ -220,7 +220,8 @@ namespace Shifted
             auto area = getLocalBounds().reduced (16);
             area.removeFromTop (4);
             title.setBounds (area.removeFromTop (30));
-            note.setBounds (area.removeFromTop (20));
+            if (note.getText().isNotEmpty())
+                note.setBounds (area.removeFromTop (20));
             area.removeFromTop (8);
             auto row = area.removeFromTop (36);
             layoutButtons (row);
@@ -254,7 +255,7 @@ namespace Shifted
     class TipsPanel : public ListPanel
     {
     public:
-        TipsPanel() : ListPanel ("Tipps", "Dieses Tool wurde mit Claude (KI) erstellt")
+        TipsPanel() : ListPanel ("Tipps", {})
         {
             title.setFont (interFont (22.0f, true));
             tutorial.setEnabled (false);                       // erst ab der Prerelease-Phase

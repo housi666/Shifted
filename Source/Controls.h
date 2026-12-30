@@ -1,9 +1,10 @@
-// Shifted v0.0.2.0 · Build 3 · 2026-12-13 · Pre-Alpha
+// Shifted v0.0.2.7 · Build 10 · 2026-12-30 · Pre-Alpha
 // Regler im Stil von Shuttered (Housi, 13.12.2026: "Fader und Potis aehnlich Shuttered"):
 //   - Poti: Drehknopf mit eckigem LED-Kranz, LED-Farbe je Aufgabe, bipolar (Mitte = 0). Aus Shuttered\Source\ConsoleLookAndFeel.h.
 //     Ab v0.0.2.0 dreidimensionaler (Housi, 13.12.2026): weicher Schatten, Sockel, Flanke mit Riffelung, gewoelbte Oberseite
 //     mit Licht von links oben, Glanzpunkt, eingelassener Zeiger.
 //   - Fader: neu im gleichen Stil (Shuttered hat keinen), LED-Kette neben der Schiene, Kappe wie der Knopf (F7).
+//     Ab v0.0.2.7: LEDs von Blau (leer) ueber diverse Farben zu Gruen (voll), Kappe bleibt ueber dem Wertefeld.
 //   - Wertefeld unter dem Regler: weich abgerundet wie in Shuttered.
 // Mausrad ueber einem Regler dreht den Wert (wie Shuttered), mit Strg zoomt es das Fenster.
 #pragma once
@@ -90,6 +91,38 @@ namespace Shifted
             g.drawLine (Line<float> (p1.translated (0.0f, -0.6f), p2.translated (0.0f, -0.6f)), lw);
         }
 
+        // ---------- Fader: Platz und Weg ----------
+        // Kappenhoehe aus der Breite (gleich wie in drawLinearSlider)
+        static float faderCapH (float width) { return juce::jlimit (18.0f, 34.0f, width * 0.42f); }
+
+        // JUCE haelt die halbe Kappe frei (Thumb-Radius), so bleibt die Kappe auch ganz unten ueber dem Wertefeld
+        int getSliderThumbRadius (juce::Slider& s) override
+        {
+            if (s.getSliderStyle() == juce::Slider::LinearVertical)
+                return juce::roundToInt (faderCapH ((float) s.getWidth()) * 0.5f) + 2;
+            return CarbonLookAndFeel::getSliderThumbRadius (s);
+        }
+
+        // Fader: oben und unten Platz fuer Beschriftungen (props "topGap", "bottomGap" in Pixeln, z. B. SHIFTED / DAW)
+        juce::Slider::SliderLayout getSliderLayout (juce::Slider& s) override
+        {
+            auto l = CarbonLookAndFeel::getSliderLayout (s);
+            if (s.getSliderStyle() == juce::Slider::LinearVertical)
+            {
+                const auto& p = s.getProperties();
+                l.sliderBounds.removeFromTop ((int) p.getWithDefault ("topGap", 0));
+                l.sliderBounds.removeFromBottom ((int) p.getWithDefault ("bottomGap", 0));
+            }
+            return l;
+        }
+
+        // LED-Farbe am Fader: unten (leer) Blau, oben (voll) Gruen, dazwischen ueber Violett, Rot, Orange und Gelb (Housi, 30.12.2026)
+        static juce::Colour faderLedColour (float t)
+        {
+            const float hue = std::fmod (0.62f + t * (1.333f - 0.62f), 1.0f);
+            return juce::Colour::fromHSV (hue, 0.85f, 1.0f, 1.0f);
+        }
+
         // ---------- Fader (neu, Stil Shuttered) ----------
         void drawLinearSlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
                                float minPos, float maxPos, juce::Slider::SliderStyle style, juce::Slider& s) override
@@ -102,10 +135,9 @@ namespace Shifted
             }
 
             const auto area = Rectangle<float> ((float) x, (float) y, (float) width, (float) height);
-            const Colour led = ledOf (s);
             const bool active = s.isEnabled();
-            const float capH = jlimit (18.0f, 34.0f, area.getWidth() * 0.42f);
-            const float top = area.getY() + capH * 0.5f, bottom = area.getBottom() - capH * 0.5f;
+            const float capH = faderCapH (area.getWidth());
+            const float top = area.getY(), bottom = area.getBottom();          // Kappenweg = Bereich von JUCE (Thumb-Radius)
             const float cx = area.getCentreX() + area.getWidth() * 0.12f;
 
             // Schiene: dunkle Rille
@@ -129,7 +161,7 @@ namespace Shifted
                 const bool lit = active && t <= pos + 0.25f / (float) (n - 1);
                 Path cube;
                 cube.addRoundedRectangle (-ledW * 0.5f, -ledH * 0.5f, ledW, ledH, 1.2f);
-                drawLed (g, cube, AffineTransform::translation (lx, ly), led, lit, ledW, ledH);
+                drawLed (g, cube, AffineTransform::translation (lx, ly), faderLedColour (t), lit, ledW, ledH);
             }
 
             // Skala rechts: Strich bei 0 dB bzw. Mitte, wenn gesetzt
