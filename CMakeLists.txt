@@ -60,6 +60,14 @@ juce_add_plugin(Shifted
     VST3_CATEGORIES           Fx Pitch Shift
 )
 
+# JUCE erzeugt die Dateiversion (Eigenschaften > Details) sonst nur neu, wenn sich das Icon aendert (Vorbild Shuttered, 31.12.2026).
+# Hinweis: Die Dateiversion zeigt nur drei Zahlen (z. B. 0.0.2), die vierte Zahl kennt JUCE nicht.
+if(WIN32)
+    get_target_property(SHIFTED_INFO_FILE Shifted JUCE_INFO_FILE)
+    get_target_property(SHIFTED_GEN_DIR Shifted JUCE_GENERATED_SOURCES_DIRECTORY)
+    add_custom_command(OUTPUT "${SHIFTED_GEN_DIR}/Shifted_resources.rc" APPEND DEPENDS "${SHIFTED_INFO_FILE}")
+endif()
+
 # Schriften liegen gemeinsam fuer alle Plugins in "Claude Plugins\Fonts" (eine Ebene ueber dem Projektordner).
 # Texte der Fenster (UTF-8, direkt im Projektordner, von Housi bearbeitbar): Tipps, Rechtstexte, Changelog im Programm.
 juce_add_binary_data(ShiftedData SOURCES

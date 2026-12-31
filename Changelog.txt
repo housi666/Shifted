@@ -5,6 +5,12 @@ Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
 
+In Arbeit für v0.0.2.8 (noch nicht gebaut, kein Release)
+- CMakeLists.txt: Versionsressource (.rc) hängt jetzt auch von JUCE_INFO_FILE ab, sonst erzeugte JUCE sie nur bei Icon-Änderung neu
+  (Vorbild Shuttered, Auftrag Housi 31.12.2026). Geprüft: Shifted_rc_lib.vcxproj nennt Info.txt als Eingabe. Befund: Die Dateiversion
+  zeigt nur drei Zahlen (0.0.2 für alle v0.0.2.x), weil JUCE die vierte Zahl nicht kennt. Das ist kein veralteter Stand
+- Infotexte-Schalter (P69) im Menü unter «Einstellungen»: angefangen, unterbrochen (Housi 30.12.2026), nicht gebaut und nicht committet
+
 v0.0.2.7 · Build 10 · 30.12.2026 20:33
 - Wünsche von Housi (30.12.2026) im Fenster umgesetzt:
 - Tipps: Hinweis «Dieses Tool wurde mit Claude (KI) erstellt» oben im Fenster entfernt (Zeile fällt ganz weg)
