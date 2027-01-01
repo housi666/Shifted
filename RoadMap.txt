@@ -63,7 +63,6 @@ OFFEN
 
 ZUKUNFT
   - MIDI-gesteuerte Tonhöhe (Harmonizer)
-  - Abklären, ob Unity Vorteile bringen würde (Housi, für alle Programme, 01.01.2027). Spätere Abklärung, noch nichts untersucht
   - Live-Modus mit wenig Latenz zum Einspielen, falls später gebraucht (Modus „Schnell“ gab es bis v0.0.2.0)
   - Potis drehen um die Poti-Mitte: beim Packen richtet sich der Zeigerstrich zur Maus aus, statt Ziehen entlang der Bildschirmachsen
     (Housi, 30.12.2026). Zuerst in Shuttered umsetzen und dort testen, für Shifted erst nach Freigabe durch Housi
@@ -81,6 +80,8 @@ ERLEDIGT
   - F1 Algorithmus: Signalsmith Stretch 1.4.0, MIT-Lizenz am Original geprüft, Lizenztext in den Rechtstexten (13.12.2026)
   - F7 Fader im Shuttered-Stil neu gebaut (v0.0.1.0, 13.12.2026, Test ausstehend)
   Klein
+  - Abgeklärt mit Housi (01.01.2027): Unity bringt für Shifted keine Vorteile. Unity ist eine Spiel-Engine und baut keine VST3-Plugins,
+    Unity-Audio-Plugins laufen nur im Mixer von Unity. Shifted bleibt bei JUCE, Unity wird nicht weiterverfolgt
   - build.bat und veroeffentlichen.ps1: alte Setups über alte_setups.ps1 in den Papierkorb, nur wenn er sicher eingeschaltet ist
     (lokales Laufwerk, NukeOnDelete nicht 1), sonst liegen lassen und melden (30.12.2026, mit Wegwerf-Dateien getestet)
   - build.bat: alte Setups (Shifted-Setup-*.exe) nach erfolgreichem neuem Setup in den Papierkorb statt endgültig löschen (P60,
