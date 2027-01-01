@@ -63,6 +63,7 @@ OFFEN
 
 ZUKUNFT
   - MIDI-gesteuerte Tonhöhe (Harmonizer)
+  - Abklären, ob Unity Vorteile bringen würde (Housi, für alle Programme, 01.01.2027). Spätere Abklärung, noch nichts untersucht
   - Live-Modus mit wenig Latenz zum Einspielen, falls später gebraucht (Modus „Schnell“ gab es bis v0.0.2.0)
   - Potis drehen um die Poti-Mitte: beim Packen richtet sich der Zeigerstrich zur Maus aus, statt Ziehen entlang der Bildschirmachsen
     (Housi, 30.12.2026). Zuerst in Shuttered umsetzen und dort testen, für Shifted erst nach Freigabe durch Housi
